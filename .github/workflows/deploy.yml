@@ -35,6 +35,8 @@ jobs:
 
       - name: Build React application
         run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
