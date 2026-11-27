@@ -168,7 +168,7 @@ export default function Hero() {
           <div className="hero-image-bg"></div>
           <div className="hero-image-container">
             <img
-              src="/images/hero.png"
+              src={`${import.meta.env.BASE_URL}images/hero.png`}
               alt="CalcHub online calculators and utility tools"
               className="hero-main-image"
               fetchPriority="high"

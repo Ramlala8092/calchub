@@ -8,7 +8,7 @@ export default function UniversalFAQ({
   title = "Frequently Asked Questions",
   description = "Find answers to common questions.",
   faqs = [],
-  image = "/images/robo.png",
+ image = `${import.meta.env.BASE_URL}images/robo.png`,
 }) {
   const [open, setOpen] = useState(0);
 
