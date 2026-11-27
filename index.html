@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta name="theme-color" content="#2563eb" />
+
+    <meta
+      name="description"
+      content="CalcHub India offers free online calculators and daily utility tools. Calculate SIP, GST, age, loans, EMI and create QR codes easily."
+    />
+
+    <meta
+      name="keywords"
+      content="online calculator, SIP calculator, GST calculator, EMI calculator, age calculator, QR code generator, CalcHub India"
+    />
+
+    <meta name="author" content="CalcHub India" />
+
+    <meta name="robots" content="index, follow" />
+
+    <title>CalcHub India — Smart Daily Calculators & Utility Tools</title>
+
+    <!-- Apply the saved theme BEFORE first paint (prevents a light flash in dark mode) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("calchub-theme");
+          var dark = saved
+            ? saved === "dark"
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

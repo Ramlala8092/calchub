@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   CALCHUB DESIGN TOKENS
+   Brand palette (unchanged): black #111827 · blue #2563eb · green #16a34a
+   Everything below is derived from it. The same tokens are used by the
+   hand-written CSS files and (through tailwind.config.js) by Tailwind
+   utilities such as bg-slate-50 / text-slate-600, so ONE switch
+   (`html.dark`) re-themes every page and component.
+========================================================= */
+
+:root {
+  /* brand */
+  --black: #111827;
+  --blue: #2563eb;
+  --green: #16a34a;
+
+  /* surfaces */
+  --white: #ffffff;            /* page background */
+  --card: #ffffff;             /* cards, inputs, dropdowns */
+  --surface: #f8fafc;          /* alternate surface */
+  --border: #e5e7eb;
+  --border-strong: #cbd5e1;
+  --muted: #64748b;
+  --body-text: #374151;
+  --heading: #111827;
+
+  /* brand tints */
+  --tint-blue: #eff6ff;
+  --tint-blue-border: #bfdbfe;
+  --tint-green: #f0fdf4;
+  --tint-green-border: #dcfce7;
+
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --shadow-rgb: 15, 23, 42;
+  --focus-ring: rgba(37, 99, 235, 0.35);
+
+  /* Tailwind palette channels (light = Tailwind defaults, nothing changes) */
+  --slate-50: 248 250 252;  --slate-100: 241 245 249; --slate-200: 226 232 240;
+  --slate-300: 203 213 225; --slate-400: 148 163 184; --slate-500: 100 116 139;
+  --slate-600: 71 85 105;   --slate-700: 51 65 85;    --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+
+  --blue-50: 239 246 255;   --blue-200: 191 219 254;
+  --blue-700: 29 78 216;    --blue-800: 30 64 175;    --blue-900: 30 58 138;
+
+  --emerald-50: 236 253 245; --emerald-100: 209 250 229; --emerald-200: 167 243 208;
+  --emerald-700: 4 120 87;   --emerald-800: 6 95 70;
+
+  --amber-50: 255 251 235;  --amber-100: 254 243 199; --amber-200: 253 230 138;
+  --amber-700: 180 83 9;    --amber-800: 146 64 14;   --amber-900: 120 53 15;
+
+  --orange-700: 194 65 12;  --rose-700: 190 18 60;
+  --pink-50: 253 242 248;   --pink-700: 190 24 93;
+
+  /* type scale – one definition used by every page */
+  --h1-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  --h2-size: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
+  --h3-size: 1.125rem;
+  --h4-size: 1rem;
+
+  font-family: Inter, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+}
+
+html.dark {
+  --black: #f1f5f9;
+  --white: #0b1220;
+  --card: #111a2e;
+  --surface: #0f1729;
+  --border: #25314a;
+  --border-strong: #334155;
+  --muted: #94a3b8;
+  --body-text: #cbd5e1;
+  --heading: #f1f5f9;
+
+  /* lighter step of the same brand blue so text stays readable on dark */
+  --blue: #3b82f6;
+  --green: #22c55e;
+
+  --tint-blue: #13233f;
+  --tint-blue-border: #24407a;
+  --tint-green: #0f2a1f;
+  --tint-green-border: #1d4d33;
+
+  --header-bg: rgba(11, 18, 32, 0.92);
+  --shadow-rgb: 0, 0, 0;
+  --focus-ring: rgba(96, 165, 250, 0.5);
+
+  --slate-50: 11 18 32;     --slate-100: 22 32 51;    --slate-200: 39 52 73;
+  --slate-300: 51 65 85;    --slate-400: 123 138 163; --slate-500: 148 163 184;
+  --slate-600: 170 182 200; --slate-700: 203 213 225; --slate-800: 226 232 240;
+  --slate-900: 241 245 249;
+
+  --blue-50: 19 35 63;      --blue-200: 36 64 122;
+  --blue-700: 147 197 253;  --blue-800: 191 219 254;  --blue-900: 219 234 254;
+
+  --emerald-50: 15 42 31;   --emerald-100: 18 53 36;  --emerald-200: 27 77 52;
+  --emerald-700: 110 231 183; --emerald-800: 167 243 208;
+
+  --amber-50: 43 34 16;     --amber-100: 59 47 20;    --amber-200: 90 70 23;
+  --amber-700: 252 211 77;  --amber-800: 253 230 138; --amber-900: 254 243 199;
+
+  --orange-700: 251 146 60; --rose-700: 251 113 133;
+  --pink-50: 54 22 41;      --pink-700: 244 114 182;
+
+  color-scheme: dark;
+}
+
+/* =========================
+   BASE
+========================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { font-family: 'Inter', system-ui, sans-serif; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--white);
+  color: var(--black);
+  overflow-x: clip;               /* never allow sideways page scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+img, svg, video, canvas { max-width: 100%; }
+img { height: auto; }
+
+/* grid/flex children may shrink instead of forcing horizontal scroll */
+.grid > *, .flex > * { min-width: 0; }
+
+::selection { background: var(--blue); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.text-blue { color: var(--blue); }
+.text-green { color: var(--green); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(var(--shadow-rgb), 0.06);
+}
+
+/* =========================================================
+   UNIFORM HEADINGS
+   Every h1/h2/h3/h4 on every page shares the same size, weight
+   and colour. (Big result numbers that use <h2 class="tabular-nums">
+   and headings on coloured gradient banners are intentionally excluded.)
+========================================================= */
+html body :is(h1, h2, h3, h4):not(.keep-heading):not(.tabular-nums) {
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: none;
+}
+
+html body h1:not(.keep-heading):not(.tabular-nums) { font-size: var(--h1-size) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; }
+html body h2:not(.keep-heading):not(.tabular-nums) { font-size: var(--h2-size) !important; }
+html body h3:not(.keep-heading):not(.tabular-nums) { font-size: var(--h3-size) !important; font-weight: 700 !important; }
+html body h4:not(.keep-heading):not(.tabular-nums) { font-size: var(--h4-size) !important; font-weight: 700 !important; }
+
+/* colour: same everywhere, except headings placed on coloured banners */
+html body :is(h1, h2, h3, h4):not(.keep-heading):not(.tabular-nums):not([class*="text-white"]):not([class*="bg-gradient"] *):not(.on-dark) {
+  color: var(--heading) !important;
+}
+
+/* accent word inside a heading keeps the brand colours */
+html body :is(h1, h2, h3, h4) .text-blue-600,
+html body :is(h1, h2, h3, h4) .hero-blue,
+html body :is(h1, h2, h3, h4) .faq-blue-text { color: var(--blue) !important; }
+html body :is(h1, h2, h3, h4) .hero-green { color: var(--green) !important; }
+
+/* =========================================================
+   DARK-MODE PATCHES for Tailwind utilities that cannot be
+   expressed as palette channels (white backgrounds, brand-blue text)
+========================================================= */
+html.dark .bg-white,
+html.dark .hover\:bg-white:hover { background-color: var(--card); }
+html.dark .bg-blue-100 { background-color: var(--tint-blue-border); }
+html.dark .border-blue-100,
+html.dark .ring-blue-100 { border-color: var(--tint-blue); --tw-ring-color: var(--tint-blue-border); }
+html.dark .text-blue-600,
+html.dark .text-blue-500,
+html.dark .hover\:text-blue-600:hover,
+html.dark .group:hover .group-hover\:text-blue-600 { color: #60a5fa; }
+html.dark .text-emerald-600 { color: #34d399; }
+html.dark .text-red-600, html.dark .text-red-500 { color: #f87171; }
+html.dark .border-slate-300 { border-color: var(--border-strong); }
+html.dark .bg-slate-200 { background-color: var(--border-strong); }
+html.dark .bg-slate-300 { background-color: #475569; }
+html.dark ::placeholder { color: #7b8aa3; opacity: 1; }
+
+html.dark input,
+html.dark select,
+html.dark textarea { color: var(--black); }
+
+html.dark img[src$="hero.png"],
+html.dark img[src$="robo.png"] { filter: brightness(0.92); }
+
+/* =========================================================
+   RESPONSIVE SAFETY NET
+========================================================= */
+pre, code { overflow-x: auto; max-width: 100%; }
+.overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 767px) {
+  /* wide tables scroll inside themselves instead of widening the page */
+  main table { display: block; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
