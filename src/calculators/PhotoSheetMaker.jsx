@@ -177,7 +177,6 @@ export default function PhotoSheetMaker() {
             {/* CONTROLS */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
               <div className="mb-8">
-                <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">PHOTO TOOL</span>
                 <h1 className="mt-4">Passport Photo Sheet Maker</h1>
                 <p className="mt-2 text-sm leading-6 text-slate-500">Turn one photo into a print-ready sheet of many copies. Made for photocopy and photo shops, forms and ID applications.</p>
               </div>

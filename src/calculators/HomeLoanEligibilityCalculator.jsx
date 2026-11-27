@@ -133,7 +133,7 @@ export default function HomeLoanEligibilityCalculator() {
 
   return (
     <ToolShell
-      badge="HOME LOAN ELIGIBILITY & PREPAYMENT TOOL"
+      // badge="HOME LOAN ELIGIBILITY & PREPAYMENT TOOL"
       title="Home Loan Eligibility & Prepayment Calculator"
       subtitle="Find out how much home loan you may qualify for, and how part-payments cut your interest and tenure."
       left={left}

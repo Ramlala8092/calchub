@@ -229,7 +229,6 @@ export default function BackgroundRemover() {
             {/* CONTROLS */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
               <div className="mb-8">
-                <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">PHOTO TOOL</span>
                 <h1 className="mt-4">Background Remover &amp; Changer</h1>
                 <p className="mt-2 text-sm leading-6 text-slate-500">Remove a plain photo background or swap it for white, blue or any colour. Works in your browser, so your photo stays private.</p>
               </div>

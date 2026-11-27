@@ -135,7 +135,6 @@ export default function CalorieBMRCalculator() {
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
               <div className="mb-8">
-                <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">HEALTH & FITNESS TOOL</span>
                 <h1 className="mt-4 text-2xl font-extrabold text-slate-900 md:text-3xl">Calorie & BMR Calculator</h1>
                 <p className="mt-2 text-sm leading-6 text-slate-500">Estimate your BMR, daily maintenance calories and a goal-based calorie target using your body details and activity level.</p>
               </div>

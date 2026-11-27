@@ -1,5 +1,6 @@
 
 import { Routes, Route } from "react-router-dom";
+import GlobalScrollReveal from "./components/GlobalScrollReveal";
 
 import Home from "./pages/Home";
 import ToolsPage from "./pages/ToolsPage";
@@ -84,6 +85,9 @@ const placeholderModules = import.meta.glob(
 
 export default function App() {
   return (
+    <>
+      <GlobalScrollReveal />
+
     <Routes>
       {/* Home Page */}
       <Route path="/" element={<Home />} />
@@ -235,5 +239,6 @@ export default function App() {
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </>
   );
 }

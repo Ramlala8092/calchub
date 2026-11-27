@@ -307,9 +307,7 @@ export default function FractionCalculator() {
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
               <div className="mb-8">
-                <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
-                  MATHEMATICS TOOL
-                </span>
+                
                 <h1 className="mt-4 text-2xl font-extrabold text-slate-900 md:text-3xl">
                   Fraction Calculator
                 </h1>

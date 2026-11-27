@@ -104,7 +104,7 @@ export default function SplitBillTipCalculator() {
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-8">
         <div className="grid items-start gap-6 lg:grid-cols-2">
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
-            <div className="mb-8"><span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">SPLIT BILL & TIP CALCULATOR TOOL</span><h1 className="mt-4 text-2xl font-extrabold text-slate-900 md:text-3xl">Split Bill & Tip Calculator</h1><p className="mt-2 text-sm leading-6 text-slate-500">Split a restaurant bill among friends and calculate tip, tax and each person's share in seconds.</p></div>
+            <div className="mb-8"><h1 className="mt-4 text-2xl font-extrabold text-slate-900 md:text-3xl">Split Bill & Tip Calculator</h1><p className="mt-2 text-sm leading-6 text-slate-500">Split a restaurant bill among friends and calculate tip, tax and each person's share in seconds.</p></div>
 
             <div className="mb-7 space-y-4">
               <p className="text-sm font-bold text-slate-800">Enter Your Bill Details</p>

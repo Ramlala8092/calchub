@@ -51,7 +51,7 @@ export default function HraExemptionCalculator() {
 
   const right = (
     <>
-      <ResultHero title="HRA Exemption Result" icon={Building} badge={r ? "● Calculated" : "● Live Preview"} label="Tax-exempt HRA (per year)" value={r ? money(r.exempt) : "—"} sub={r ? `Taxable HRA: ${money(r.taxable)}` : "Enter your salary and rent"} />
+      <ResultHero title="HRA Exemption Result" icon={Building} badge={r ? "● Calculated" : "● Live Preview"}  label="Tax-exempt HRA (per year)" value={r ? money(r.exempt) : "—"} sub={r ? `Taxable HRA: ${money(r.taxable)}` : "Enter your salary and rent"} />
       <div className="mt-5 grid grid-cols-2 gap-3">
         <Stat label="Exempt per month" value={r ? money(r.exempt / r.m) : "—"} />
         <Stat label="Taxable HRA per year" value={r ? money(r.taxable) : "—"} />

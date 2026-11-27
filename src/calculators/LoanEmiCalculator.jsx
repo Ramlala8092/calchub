@@ -440,11 +440,7 @@ export default function LoanEmiCalculator() {
 
                             <div className="mb-8">
 
-                                <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
-
-                                    FINANCIAL TOOL
-
-                                </span>
+                                
 
                                 <h1 className="mt-4 text-2xl font-extrabold text-slate-900 md:text-3xl">
 

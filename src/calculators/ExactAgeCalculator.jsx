@@ -183,7 +183,6 @@ export default function ExactAgeCalculator() {
         <div className="grid items-start gap-6 lg:grid-cols-2">
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
             <div className="mb-8">
-              <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">EXACT AGE CALCULATOR TOOL</span>
               <h1 className="mt-4 text-2xl font-extrabold text-slate-900 md:text-3xl">Exact Age Calculator</h1>
               <p className="mt-2 text-sm leading-6 text-slate-500">Find your precise age in years, months and days. You can also calculate your age on any past or future date.</p>
             </div>
