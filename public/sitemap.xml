@@ -1,0 +1,45 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/tools</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/about</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/sip-calculator</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/gst-calculator</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/bmi-calculator</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/age-calculator</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/loan-emi-calculator</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/percentage-calculator</loc>
+  </url>
+
+  <url>
+    <loc>https://calchub-bay.vercel.app/qr-generator</loc>
+  </url>
+
+</urlset>

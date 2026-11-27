@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://calchub-bay.vercel.app/sitemap.xml
