@@ -1,6 +1,7 @@
 
 import { Routes, Route } from "react-router-dom";
 import GlobalScrollReveal from "./components/GlobalScrollReveal";
+import SEOManager from "./components/SEOManager";
 
 import Home from "./pages/Home";
 import ToolsPage from "./pages/ToolsPage";
@@ -87,6 +88,7 @@ export default function App() {
   return (
     <>
       <GlobalScrollReveal />
+      <SEOManager />
 
     <Routes>
       {/* Home Page */}
