@@ -73,7 +73,7 @@ import TextCaseConverter from "./calculators/TextCaseConverter";
 import PdfTools from "./calculators/PdfTools";
 import MarriageBiodataMaker from "./calculators/MarriageBiodataMaker";
 import KundliMilan from "./calculators/KundliMilan";
-
+import JanamKundli from "./calculators/JanamKundli";
 
 import { tools } from "./data/tools";
 
@@ -183,7 +183,7 @@ export default function App() {
       <Route path="/pdf-tools" element={<PdfTools />} />
       <Route path="/marriage-biodata-maker" element={<MarriageBiodataMaker />} />
       <Route path="/kundli-milan" element={<KundliMilan />} />
-
+      <Route path="/janam-kundli" element={<JanamKundli />} />
 
 
       {/* Other Calculator Pages */}
