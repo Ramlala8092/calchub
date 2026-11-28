@@ -1,33 +1,78 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://calchub-bay.vercel.app/</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/tools</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/about</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/sip-calculator</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/gst-calculator</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/bmi-calculator</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/age-calculator</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/loan-emi-calculator</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/percentage-calculator</loc>
-  </url>
-  <url>
-    <loc>https://calchub-bay.vercel.app/qr-generator</loc>
-  </url>
+
+  <url><loc>https://calchub-bay.vercel.app/</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/tools</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/about</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/privacy-policy</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/terms</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/disclaimer</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/contact</loc></url>
+
+  <url><loc>https://calchub-bay.vercel.app/gst-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/scientific-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/fraction-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/algebra-solver</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/quadratic-equation-solver</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/matrix-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/prime-number-checker</loc></url>
+
+  <url><loc>https://calchub-bay.vercel.app/loan-emi-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/sip-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/lumpsum-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/swp-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/fd-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/rd-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/ppf-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/interest-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/salary-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/income-tax-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/gratuity-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/inflation-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/home-loan-eligibility-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/hra-exemption-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/stamp-duty-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/epf-nps-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/credit-card-interest-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/salary-hike-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/currency-converter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/gold-silver-calculator</loc></url>
+
+  <url><loc>https://calchub-bay.vercel.app/discount-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/profit-margin-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/split-bill-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/fuel-cost-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/electricity-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/group-expense-splitter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/event-budget-planner</loc></url>
+
+  <url><loc>https://calchub-bay.vercel.app/age-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/percentage-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/cgpa-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/attendance-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/date-difference-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/timetable-generator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/pomodoro-study-planner</loc></url>
+
+  <url><loc>https://calchub-bay.vercel.app/bmi-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/calorie-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/water-intake-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/pregnancy-due-date-calculator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/ovulation-calculator</loc></url>
+
+  <url><loc>https://calchub-bay.vercel.app/qr-generator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/image-compressor</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/background-remover</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/photo-sheet-maker</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/unit-converter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/password-generator</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/word-counter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/universal-unit-converter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/time-zone-converter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/random-picker</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/text-case-converter</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/pdf-tools</loc></url>
+  <url><loc>https://calchub-bay.vercel.app/marriage-biodata-maker</loc></url>
+
 </urlset>
