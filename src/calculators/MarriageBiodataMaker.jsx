@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Download, Eye, EyeOff, FileImage, Printer, RotateCcw, Trash2, Upload, ShieldCheck } from "lucide-react";
+import { Download, Eye, EyeOff, FileImage, Printer, RotateCcw, Trash2, Upload, ShieldCheck, X } from "lucide-react";
 import { toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
 import ToolShell, { Card, Field, TextField, SelectField, Tabs, PrimaryButton, SmallButton, Note, inputClass } from "../components/ToolShell";
 import { TEMPLATES, TemplateThumb, Frame, W, H, templatesForReligion } from "./biodata/templates";
+import { EXTRA_TEMPLATES, ExtraFrame, ExtraThumb } from "./biodata/extraTemplate";
 import { SECTIONS, EXTRA, INVOCATIONS, MANDATORY, SAMPLE, SAMPLE_PHOTO } from "./biodata/fields";
 import { RELIGIONS, RELIGION_KEYS, SYMBOLS, SymbolMark, religionKeyOf, religionDisplay, scriptStyle } from "./biodata/religions";
 
@@ -11,13 +12,16 @@ const STORE = "calchub-biodata-v1";
 const FONT_URL =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap";
 
+const MAX_GALLERY = 2;
+
 const faqs = [
-  { q: "How do I make a marriage biodata online?", a: "Fill in your personal, education, family and contact details, add a photo, choose one of the 35 templates and press Download. The preview updates as you type." },
+  { q: "How do I make a marriage biodata online?", a: "Fill in your personal, education, family and contact details, add a photo, choose one of the 40+ templates and press Download. The preview updates as you type." },
   { q: "Can I make the biodata in Hindi?", a: "Yes. Switch the language to Hindi and all the headings and labels change to Hindi. Type your answers in Hindi too if you want the whole page in Hindi." },
   { q: "What information should a marriage biodata include?", a: "Name, date and place of birth, height, religion and community, education, occupation, family details, contact details and a short note about expectations. Add horoscope details such as rashi, nakshatra and manglik if your family uses them." },
   { q: "Is my photo or personal information uploaded anywhere?", a: "No. Everything is created in your browser. Your photo and details are saved only on your own device so you can come back later, and you can clear them any time." },
-  { q: "Will all my details fit on one page?", a: "Yes. The text size adjusts automatically so the biodata fits a single A4 page. Hide fields you do not need with the eye button beside each field to keep the text larger." },
-  { q: "Can I hide some details without deleting them?", a: "Yes. Every optional field has an eye button. Switch it off and the value stays in the form but is left out of the preview, PDF, image and print. Switch it on again to bring it back." },
+  { q: "Will all my details fit on one page?", a: "Yes. The text size adjusts automatically so the biodata fits a single A4 page. Remove fields you do not need to keep the text larger." },
+  { q: "Can I remove a detail like blood group?", a: "Yes. Every optional field has a clear button (X) that empties it, and an eye button that hides it without deleting it. Empty or hidden fields, including their labels, are left out of the preview, PDF, image and print." },
+  { q: "Can I add more photos at the bottom?", a: "Yes. In the Template & photo tab you can add one or two extra pictures, for example a family photo or a full-length photo. They appear in a row at the bottom of the biodata." },
   { q: "Are the templates different for each religion?", a: "Yes. Choose your religion and the heading, blessing and designs change to suit it, for example a Hindu, Muslim, Christian, Sikh, Buddhist or Jain style. The religious heading and symbol are optional and can be changed or removed." },
   { q: "In which formats can I download it?", a: "As a print-ready A4 PDF or a high-quality PNG image that you can share on WhatsApp. You can also print it directly." },
 ];
@@ -59,6 +63,7 @@ function buildSections(d, lang) {
         return;
       }
       if (f.k === "tob") v = fmtTob(d.tob);
+      // an empty field adds no row, so its label (for example "Blood Group") never appears in the biodata
       if (v && String(v).trim()) rows.push([L(f), String(v).trim()]);
     });
     return { id: s.id, title: L(s), rows };
@@ -183,7 +188,7 @@ function PageContent({ t, d, lang, inv, sym, photo, shape, zoom, ox, oy }) {
 
   if (t.layout === "sidebar") {
     return (
-      <div style={{ display: "grid", gridTemplateColumns: "31% 1fr", gap: "1.5em", height: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "31% 1fr", gap: "1.5em", alignItems: "start" }}>
         <div style={{ background: t.page.soft, borderRadius: "0.8em", padding: "1.1em 0.9em", display: "flex", flexDirection: "column", alignItems: "center" }}>
           {ph(9)}
           <div style={{ marginTop: "0.8em" }}>{nameEl(1.45, "center")}</div>
@@ -233,9 +238,24 @@ function PageContent({ t, d, lang, inv, sym, photo, shape, zoom, ox, oy }) {
   );
 }
 
+/* ---------- bottom pictures (family photo, full-length photo, etc.) ---------- */
+
+function Gallery({ images, t, h }) {
+  if (!images.length) return null;
+  return (
+    <div style={{ display: "flex", justifyContent: "center", gap: "0.9em", marginTop: "0.9em" }}>
+      {images.map((src, i) => (
+        <div key={i} style={{ flex: 1, maxWidth: images.length === 1 ? "70%" : "50%", height: `${h}em`, borderRadius: "0.6em", overflow: "hidden", border: `0.2em solid ${t.page.accent}`, boxSizing: "border-box", background: t.page.soft }}>
+          <img src={src} alt="" crossOrigin="anonymous" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- page wrapper with auto-fit ---------- */
 
-const Page = React.forwardRef(function Page({ t, onFit, ...rest }, ref) {
+const Page = React.forwardRef(function Page({ t, onFit, gallery, galleryH, ...rest }, ref) {
   const content = useRef(null);
   const fit = useCallback(() => {
     const el = content.current;
@@ -248,7 +268,7 @@ const Page = React.forwardRef(function Page({ t, onFit, ...rest }, ref) {
     }
     onFit && onFit(fs, el.scrollHeight > el.clientHeight + 1);
   }, [onFit]);
-  useLayoutEffect(fit, [fit, t, rest.d, rest.lang, rest.inv, rest.sym, rest.photo, rest.shape, rest.zoom, rest.ox, rest.oy]);
+  useLayoutEffect(fit, [fit, t, rest.d, rest.lang, rest.inv, rest.sym, rest.photo, rest.shape, rest.zoom, rest.ox, rest.oy, gallery, galleryH]);
   useEffect(() => { if (document.fonts?.ready) document.fonts.ready.then(fit); }, [fit]);
 
   const f = t.frame;
@@ -257,15 +277,16 @@ const Page = React.forwardRef(function Page({ t, onFit, ...rest }, ref) {
   const padBottom = padTop + (f.corner === "floral" ? 34 * (f.cornerSize || 1) : 0);
   return (
     <div ref={ref} style={{ position: "relative", width: W, height: H, background: t.page.bg, color: t.page.ink, fontFamily: t.page.font, overflow: "hidden" }}>
-      <Frame t={t} id={`pg-${t.id}`} />
+      {t.extra ? <ExtraFrame t={t} /> : <Frame t={t} id={`pg-${t.id}`} />}
       <div ref={content} style={{ position: "absolute", left: padX, right: padX, top: padTop, bottom: padBottom, overflow: "hidden" }}>
         <PageContent t={t} {...rest} />
+        <Gallery images={gallery || []} t={t} h={galleryH || 10} />
       </div>
     </div>
   );
 });
 
-/* ---------- show / hide control ---------- */
+/* ---------- small field buttons ---------- */
 
 // Only decides whether a value appears in the biodata. The input itself stays visible and keeps its value.
 function VisToggle({ shown, onToggle, label }) {
@@ -280,6 +301,22 @@ function VisToggle({ shown, onToggle, label }) {
       className={`absolute right-0 top-[-3px] inline-flex h-7 w-7 items-center justify-center rounded-lg transition ${shown ? "text-blue-600 hover:bg-blue-50" : "bg-slate-200 text-slate-500 hover:bg-slate-300"}`}
     >
       <Icon size={16} />
+    </button>
+  );
+}
+
+// Empties the field. An empty field adds no row, so its label is removed from the biodata as well.
+function ClearBtn({ onClear, label, hasValue }) {
+  return (
+    <button
+      type="button"
+      onClick={onClear}
+      disabled={!hasValue}
+      aria-label={`Clear ${label}`}
+      title={hasValue ? `Clear ${label} (removes it from the biodata)` : "Nothing to clear"}
+      className={`absolute right-8 top-[-3px] inline-flex h-7 w-7 items-center justify-center rounded-lg transition ${hasValue ? "text-red-500 hover:bg-red-50" : "cursor-default text-slate-300"}`}
+    >
+      <X size={16} />
     </button>
   );
 }
@@ -302,7 +339,7 @@ const resizeImage = (file) =>
         const c = document.createElement("canvas");
         c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL("image/jpeg", 0.9));
+        resolve(c.toDataURL("image/jpeg", 0.88));
       };
       img.src = r.result;
     };
@@ -328,6 +365,8 @@ export default function MarriageBiodataMaker() {
   const [customInv, setCustomInv] = useState(saved?.customInv || "");
   const [shape, setShape] = useState(saved?.shape || "default");
   const [photo, setPhoto] = useState(saved?.photo === undefined ? SAMPLE_PHOTO : saved.photo);
+  const [gallery, setGallery] = useState(saved?.gallery || []);
+  const [galleryH, setGalleryH] = useState(saved?.galleryH || 10);
   const [zoom, setZoom] = useState(1);
   const [ox, setOx] = useState(0);
   const [oy, setOy] = useState(0);
@@ -341,11 +380,15 @@ export default function MarriageBiodataMaker() {
   // religion decides which templates, headings and symbols are on offer
   const rk = religionKeyOf(data.religion);
   const R = RELIGIONS[rk || "other"];
-  const tplGroups = useMemo(() => templatesForReligion(rk || "other"), [rk]);
+  const baseGroups = useMemo(() => templatesForReligion(rk || "other"), [rk]);
+  const tplGroups = useMemo(() => ({ ...baseGroups, all: [...baseGroups.all, ...EXTRA_TEMPLATES] }), [baseGroups]);
   const t = tplGroups.all.find((x) => x.id === tplId) || TEMPLATES.find((x) => x.id === R.tpl) || TEMPLATES[0];
-  const effInv = R.inv.includes(invKey) ? invKey : R.defInv;
+
+  // "none" lets anyone remove the top heading (for example the Ganesh line) completely
+  const invKeys = ["none", ...R.inv.filter((k) => k !== "none")];
+  const effInv = invKeys.includes(invKey) ? invKey : R.defInv;
   const effSym = R.symbols.includes(sym) ? sym : "none";
-  const invText = effInv === "custom" ? customInv : INVOCATIONS.find((i) => i.k === effInv)?.text || "";
+  const invText = effInv === "none" ? "" : effInv === "custom" ? customInv : INVOCATIONS.find((i) => i.k === effInv)?.text || "";
   const useShape = shape === "default" ? t.photo : shape;
   const set = (k) => (v) => setData((d) => ({ ...d, [k]: v }));
 
@@ -379,14 +422,15 @@ export default function MarriageBiodataMaker() {
     document.head.appendChild(l);
   }, []);
 
-  // autosave in this browser
+  // autosave in this browser (drops the pictures first if the browser storage is full)
   useEffect(() => {
     const id = setTimeout(() => {
-      try { localStorage.setItem(STORE, JSON.stringify({ data, tpl: tplId, lang, inv: invKey, sym, hidden, customInv, shape, photo })); }
-      catch { try { localStorage.setItem(STORE, JSON.stringify({ data, tpl: tplId, lang, inv: invKey, sym, hidden, customInv, shape })); } catch { /* storage full */ } }
+      const trySave = (o) => { try { localStorage.setItem(STORE, JSON.stringify(o)); return true; } catch { return false; } };
+      const base = { data, tpl: tplId, lang, inv: invKey, sym, hidden, customInv, shape, galleryH };
+      trySave({ ...base, photo, gallery }) || trySave({ ...base, photo }) || trySave(base);
     }, 500);
     return () => clearTimeout(id);
-  }, [data, tplId, lang, invKey, sym, hidden, customInv, shape, photo]);
+  }, [data, tplId, lang, invKey, sym, hidden, customInv, shape, photo, gallery, galleryH]);
 
   // keep the preview sized to its column
   useEffect(() => {
@@ -407,6 +451,18 @@ export default function MarriageBiodataMaker() {
     if (!f) return;
     if (!f.type.startsWith("image/")) return;
     try { setPhoto(await resizeImage(f)); setZoom(1); setOx(0); setOy(0); } catch { /* unreadable image */ }
+  };
+
+  const onGallery = async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    const room = MAX_GALLERY - gallery.length;
+    const out = [];
+    for (const f of files.slice(0, Math.max(room, 0))) {
+      if (!f.type.startsWith("image/")) continue;
+      try { out.push(await resizeImage(f)); } catch { /* unreadable image */ }
+    }
+    if (out.length) setGallery((g) => [...g, ...out].slice(0, MAX_GALLERY));
   };
 
   const render = async () => {
@@ -435,8 +491,8 @@ export default function MarriageBiodataMaker() {
     setBusy("");
   };
 
-  const reset = () => { setData({ ...SAMPLE }); setPhoto(SAMPLE_PHOTO); applyReligionDefaults(religionKeyOf(SAMPLE.religion)); };
-  const clear = () => { setData({}); setPhoto(""); };
+  const reset = () => { setData({ ...SAMPLE }); setPhoto(SAMPLE_PHOTO); setGallery([]); applyReligionDefaults(religionKeyOf(SAMPLE.religion)); };
+  const clear = () => { setData({}); setPhoto(""); setGallery([]); };
 
   const religionSelect = (
     <SelectField
@@ -458,20 +514,25 @@ export default function MarriageBiodataMaker() {
     return <TextField label={L} value={data[f.k] || ""} onChange={set(f.k)} placeholder={f.ph} />;
   };
 
-  // every field keeps its input visible; the eye button only controls whether the value reaches the biodata
+  // every optional field gets a clear (X) button and an eye button
   const renderField = (f) => {
     if (f.k === "religion") return <React.Fragment key={f.k}><div>{religionSelect}</div>{religionOther && <div>{religionOther}</div>}</React.Fragment>;
     return (
       <div key={f.k} className={`relative ${f.multi ? "sm:col-span-2" : ""}`}>
         {renderInput(f)}
-        {!MANDATORY.includes(f.k) && <VisToggle shown={isShown(f.k)} onToggle={() => toggleShown(f.k)} label={f.en} />}
+        {!MANDATORY.includes(f.k) && (
+          <>
+            <ClearBtn label={f.en} hasValue={!!String(data[f.k] || "").trim()} onClear={() => set(f.k)("")} />
+            <VisToggle shown={isShown(f.k)} onToggle={() => toggleShown(f.k)} label={f.en} />
+          </>
+        )}
       </div>
     );
   };
 
   const VisBar = ({ keys }) => (
     <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-      <span className="inline-flex items-center gap-1.5 font-semibold"><Eye size={14} className="text-blue-600" /> Use the eye button to show or hide a field in the biodata. Hidden values stay saved.</span>
+      <span className="inline-flex items-center gap-1.5 font-semibold"><Eye size={14} className="text-blue-600" /> Use X to clear a field, or the eye to hide it. Empty and hidden fields do not appear in the biodata.</span>
       <span className="ml-auto flex gap-2">
         <button type="button" onClick={() => setAllShown(keys, true)} className="rounded-lg bg-white px-2.5 py-1 font-bold text-blue-700 ring-1 ring-slate-200 hover:bg-blue-50">Show all</button>
         <button type="button" onClick={() => setAllShown(keys, false)} className="rounded-lg bg-white px-2.5 py-1 font-bold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100">Hide all</button>
@@ -483,16 +544,22 @@ export default function MarriageBiodataMaker() {
   const tabs = [{ value: "design", label: "Template & photo" }, { value: "name", label: "Name" }, ...SECTIONS.map((s) => ({ value: s.id, label: s.en.split(" & ")[0] })), { value: "more", label: "About & expectations" }];
   const sec = SECTIONS.find((s) => s.id === tab);
 
+  const templateLists = [
+    [`Designed for ${R.en === "Other" ? "all faiths" : R.en + " biodata"}`, tplGroups.specific],
+    ["New 2D & 3D designs", EXTRA_TEMPLATES],
+    ["Universal designs", tplGroups.universal],
+  ];
+
   return (
     <ToolShell
       full
       badge="MARRIAGE BIODATA MAKER TOOL"
       title="Marriage Biodata Maker"
-      subtitle="Fill in your details, add a photo and pick from 35 templates. Download a print-ready biodata in English or Hindi."
+      subtitle="Fill in your details, add photos and pick from 40+ templates, including 2D and 3D designs. Download a print-ready biodata in English or Hindi."
       aboutHeading="About Marriage Biodata"
       about={[
         { title: "What a good biodata includes", body: "Start with your name and photo, then add birth details, height, community, education, work, family and contact information. A short note about yourself and what you look for in a partner helps families understand you better." },
-        { title: "Private and free", body: "Your details and photo are used only inside your browser to build the page. Nothing is uploaded, and you can clear everything with one click." },
+        { title: "Private and free", body: "Your details and photos are used only inside your browser to build the page. Nothing is uploaded, and you can clear everything with one click." },
       ]}
       faqs={faqs}
       faqDescription="Answers to common questions about making a marriage biodata online."
@@ -506,15 +573,15 @@ export default function MarriageBiodataMaker() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {religionSelect}
                 {religionOther}
-                <p className="self-end pb-3 text-xs text-slate-500 sm:col-span-2">Your religion sets the default design and the heading at the top. You can change both below.</p>
+                <p className="self-end pb-3 text-xs text-slate-500 sm:col-span-2">Your religion sets the default design and the heading at the top. You can change both below, or choose "None" to leave the heading out.</p>
               </div>
-              {[[`Designed for ${R.en === "Other" ? "all faiths" : R.en + " biodata"}`, tplGroups.specific], ["Universal designs", tplGroups.universal]].map(([title, list]) => list.length > 0 && (
+              {templateLists.map(([title, list]) => list.length > 0 && (
                 <div key={title}>
                   <p className="mb-3 text-sm font-bold text-slate-800">{title} ({list.length})</p>
                   <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
                     {list.map((x) => (
                       <button key={x.id} type="button" onClick={() => setTplId(x.id)} className="text-left" aria-label={x.name} aria-pressed={x.id === t.id}>
-                        <TemplateThumb t={x} active={x.id === t.id} />
+                        {x.extra ? <ExtraThumb t={x} active={x.id === t.id} /> : <TemplateThumb t={x} active={x.id === t.id} />}
                         <span className={`mt-1.5 block text-[11px] font-bold leading-tight ${x.id === t.id ? "text-blue-700" : "text-slate-600"}`}>{x.name}</span>
                       </button>
                     ))}
@@ -523,7 +590,12 @@ export default function MarriageBiodataMaker() {
               ))}
               <div className="grid gap-4 sm:grid-cols-2">
                 <SelectField label="Language of headings" value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "hi", label: "हिन्दी (Hindi)" }]} />
-                <SelectField label="Top blessing / heading (optional)" value={effInv} onChange={setInvKey} options={R.inv.map((k) => ({ value: k, label: INVOCATIONS.find((i) => i.k === k)?.label || k }))} />
+                <SelectField
+                  label="Top blessing / heading (optional)"
+                  value={effInv}
+                  onChange={setInvKey}
+                  options={invKeys.map((k) => ({ value: k, label: k === "none" ? "None (no heading)" : INVOCATIONS.find((i) => i.k === k)?.label || k }))}
+                />
                 {effInv === "custom" && <TextField label="Your custom text" value={customInv} onChange={setCustomInv} />}
                 {R.symbols.length > 1 && <SelectField label="Religious symbol (optional)" value={effSym} onChange={setSym} options={R.symbols.map((k) => ({ value: k, label: SYMBOLS[k] }))} />}
                 <SelectField label="Photo shape" value={shape} onChange={setShape} options={[{ value: "default", label: "Template default" }, { value: "rect", label: "Rectangle" }, { value: "round", label: "Round" }, { value: "oval", label: "Oval" }, { value: "arch", label: "Arch" }]} />
@@ -550,6 +622,39 @@ export default function MarriageBiodataMaker() {
                 )}
                 <p className="mt-3 text-xs text-slate-500">The placeholder portrait is only a sample. Upload your own photo for the final biodata.</p>
               </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="mb-1 flex items-center justify-between text-sm font-bold text-slate-800">Bottom pictures (optional)
+                  <span className="relative inline-block h-7 w-7"><VisToggle shown={isShown("gallery")} onToggle={() => toggleShown("gallery")} label="Bottom pictures" /></span>
+                </p>
+                <p className="mb-3 text-xs text-slate-500">Add one or two pictures, such as a family photo or a full-length photo. They appear in a row at the bottom of the biodata.</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  {gallery.length < MAX_GALLERY && (
+                    <label className="flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700">
+                      <Upload size={16} /> Add picture ({gallery.length}/{MAX_GALLERY})
+                      <input type="file" accept="image/*" multiple className="hidden" onChange={onGallery} />
+                    </label>
+                  )}
+                  {gallery.length > 0 && <SmallButton onClick={() => setGallery([])}><Trash2 size={14} /> Remove all</SmallButton>}
+                </div>
+                {gallery.length > 0 && (
+                  <>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {gallery.map((src, i) => (
+                        <div key={i} className="relative h-20 w-20 overflow-hidden rounded-lg border border-slate-300 bg-white">
+                          <img src={src} alt={`Bottom picture ${i + 1}`} className="h-full w-full object-cover" />
+                          <button type="button" onClick={() => setGallery((g) => g.filter((_, j) => j !== i))} aria-label={`Remove picture ${i + 1}`} className="absolute right-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-red-600 shadow hover:bg-white">
+                            <X size={14} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <label className="mt-4 block text-xs font-bold text-slate-600">Picture height
+                      <input type="range" min={6} max={16} step={0.5} value={galleryH} onChange={(e) => setGalleryH(Number(e.target.value))} className="mt-2 w-full" />
+                    </label>
+                  </>
+                )}
+              </div>
             </div>
           )}
 
@@ -572,6 +677,7 @@ export default function MarriageBiodataMaker() {
                 {EXTRA.map((e) => (
                   <div key={e.k} className="relative">
                     <TextField label={lang === "hi" ? `${e.hi} / ${e.en}` : e.en} rows={3} value={data[e.k] || ""} onChange={set(e.k)} />
+                    <ClearBtn label={e.en} hasValue={!!String(data[e.k] || "").trim()} onClear={() => set(e.k)("")} />
                     <VisToggle shown={isShown(e.k)} onToggle={() => toggleShown(e.k)} label={e.en} />
                   </div>
                 ))}
@@ -585,7 +691,7 @@ export default function MarriageBiodataMaker() {
           </div>
           <div className="mt-4 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-blue-800">
             <ShieldCheck size={20} className="mt-0.5 shrink-0 text-blue-600" />
-            <p>Your details and photo stay in your browser. They are saved on this device only so you can continue later.</p>
+            <p>Your details and photos stay in your browser. They are saved on this device only so you can continue later.</p>
           </div>
         </Card>
 
@@ -598,11 +704,11 @@ export default function MarriageBiodataMaker() {
             <div ref={wrapRef} className="w-full">
               <div style={{ width: W * scale, height: H * scale, margin: "0 auto", boxShadow: "0 6px 24px rgba(15,23,42,0.18)", borderRadius: 4, overflow: "hidden" }}>
                 <div style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: "top left" }}>
-                  <Page ref={pageRef} t={t} d={view} lang={lang} inv={invText} sym={effSym} photo={isShown("photo") ? photo : ""} shape={useShape} zoom={zoom} ox={ox} oy={oy} onFit={onFit} />
+                  <Page ref={pageRef} t={t} d={view} lang={lang} inv={invText} sym={effSym} photo={isShown("photo") ? photo : ""} gallery={isShown("gallery") ? gallery : []} galleryH={galleryH} shape={useShape} zoom={zoom} ox={ox} oy={oy} onFit={onFit} />
                 </div>
               </div>
             </div>
-            {fitInfo.over && <div className="mt-3"><Note tone="amber">There is too much text for one page. Shorten the long fields or leave out some details.</Note></div>}
+            {fitInfo.over && <div className="mt-3"><Note tone="amber">There is too much text for one page. Shorten the long fields, remove some details or use smaller bottom pictures.</Note></div>}
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <PrimaryButton onClick={() => run("pdf")} disabled={!!busy}><Download size={16} /> {busy === "pdf" ? "Preparing…" : "Download PDF"}</PrimaryButton>
               <SmallButton onClick={() => run("png")} disabled={!!busy} className="py-3.5"><FileImage size={15} /> {busy === "png" ? "Preparing…" : "Save image"}</SmallButton>
