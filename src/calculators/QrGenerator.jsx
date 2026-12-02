@@ -1,18 +1,22 @@
+import * as Icons from "lucide-react";
+import {
+  Copy,
+  Download,
+  QrCode,
+  Check,
+  ShieldCheck
+} from "lucide-react";
 import React, { useMemo, useRef, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import RelatedTools from "../components/RelatedTools";
 import UniversalFAQ from "../components/UniversalFAQ";
-import { Link } from "react-router-dom";
-import * as Icons from "lucide-react";
-import { ArrowUpRight, Calculator, Copy, Download, QrCode, RefreshCw, Check, ShieldCheck } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import { tools } from "../data/tools";
 
 const qrFaqs = [
   {
     q: "What types of QR codes can I create?",
-    a: "You can create QR codes for weAbsite links, plain text, Wi-Fi networks, email, phone numbers, SMS, WhatsApp messages, UPI payments and contact cards."
+    a: "You can create QR codes for website links, plain text, Wi-Fi networks, email, phone numbers, SMS, WhatsApp messages, UPI payments and contact cards."
   },
   {
     q: "Can I download my QR code?",

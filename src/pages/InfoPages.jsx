@@ -9,7 +9,7 @@ import "../styles/Footer.css";
 import "../styles/Shared.css";
 
 // NOTE: replace with your real address before launch.
-export const CONTACT_EMAIL = "contact@calchub.in";
+export const CONTACT_EMAIL = "ramlalakumar68@gmail.com";
 const UPDATED = "27 November 2026";
 
 /* ---------- shared page shell ---------- */
@@ -405,15 +405,59 @@ const topics = ["General question", "Suggest a tool", "Report a wrong result", "
 export function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", topic: topics[0], message: "" });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = (e) => {
+
+
+  const submit = async (e) => {
     e.preventDefault();
-    const subject = `[CalcHub] ${form.topic}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nTopic: ${form.topic}\n\n${form.message}`;
-    // No backend: open the visitor's email app with the message pre-filled.
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+
+    setSending(true);
+    setSent(false);
+    setError("");
+
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: "7d967fb5-50f3-4e51-b985-434829217ac4",
+            subject: `[CalcHub] ${form.topic}`,
+            from_name: "CalcHub India Contact Form",
+            name: form.name,
+            email: form.email,
+            topic: form.topic,
+            message: form.message,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setSent(true);
+
+        setForm({
+          name: "",
+          email: "",
+          topic: topics[0],
+          message: "",
+        });
+      } else {
+        setError(data.message || "Message could not be sent.");
+      }
+    } catch (err) {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -444,7 +488,7 @@ export function ContactPage() {
             </div>
             <div className="about-card">
               <span className="about-icon"><Scale size={24} /></span>
-              <h3>Before you write</h3>
+              <h3></h3>
               <p>
                 Check our <Link className="contact-link" to="/tools">tools</Link>, the{" "}
                 <Link className="contact-link" to="/disclaimer">disclaimer</Link> and the FAQ below. We cannot give personal financial or medical advice.
@@ -480,14 +524,26 @@ export function ContactPage() {
               <textarea required rows={6} value={form.message} onChange={set("message")} placeholder="Tell us how we can help…" />
             </label>
 
-            <button type="submit" className="about-btn contact-submit">
-              <Send size={18} /> Send message
+            <button
+              type="submit"
+              className="about-btn contact-submit"
+              disabled={sending}
+            >
+              <Send size={18} />
+              {sending ? "Sending..." : "Send message"}
             </button>
+
 
             {sent && (
               <p className="contact-note" role="status">
-                Your email app should have opened with the message ready to send. If it did not, write to{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                Thank you! Your message has been sent successfully.
+                We will contact you soon.
+              </p>
+            )}
+
+            {error && (
+              <p className="contact-note" role="alert">
+                {error}
               </p>
             )}
           </form>
