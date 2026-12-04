@@ -72,6 +72,7 @@ import RandomPicker from "./calculators/RandomPicker";
 import TextCaseConverter from "./calculators/TextCaseConverter";
 import PdfTools from "./calculators/PdfTools";
 import MarriageBiodataMaker from "./calculators/MarriageBiodataMaker";
+import { biodataLanding } from "./data/biodataLanding";
 import KundliMilan from "./calculators/KundliMilan";
 import JanamKundli from "./calculators/JanamKundli";
 
@@ -182,6 +183,10 @@ export default function App() {
       <Route path="/text-case-converter" element={<TextCaseConverter />} />
       <Route path="/pdf-tools" element={<PdfTools />} />
       <Route path="/marriage-biodata-maker" element={<MarriageBiodataMaker />} />
+      {/* SEO landing pages for the biodata maker */}
+      {biodataLanding.map((page) => (
+        <Route key={page.slug} path={`/${page.slug}`} element={<MarriageBiodataMaker landing={page} />} />
+      ))}
       <Route path="/kundli-milan" element={<KundliMilan />} />
       <Route path="/janam-kundli" element={<JanamKundli />} />
 

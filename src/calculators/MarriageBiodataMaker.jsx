@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { Download, Eye, EyeOff, FileImage, Printer, RotateCcw, Trash2, Upload, ShieldCheck, X } from "lucide-react";
 import { toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
+import { Link } from "react-router-dom";
+import { biodataLanding } from "../data/biodataLanding";
 import ToolShell, { Card, Field, TextField, SelectField, Tabs, PrimaryButton, SmallButton, Note, inputClass } from "../components/ToolShell";
 import { TEMPLATES, TemplateThumb, Frame, W, H, templatesForReligion } from "./biodata/templates";
 import { EXTRA_TEMPLATES, ExtraFrame, ExtraThumb } from "./biodata/extraTemplate";
@@ -346,10 +348,10 @@ const resizeImage = (file) =>
     r.readAsDataURL(file);
   });
 
-export default function MarriageBiodataMaker() {
+export default function MarriageBiodataMaker({ landing } = {}) {
   const saved = useMemo(loadStore, []);
   const [data, setData] = useState(() => {
-    const base = saved?.data || { ...SAMPLE };
+    const base = saved?.data || { ...SAMPLE, ...(landing?.religionKey ? { religion: RELIGIONS[landing.religionKey].en } : {}) };
     // religion used to be free text: map old values onto the new list, keeping unknown ones under "Other"
     const k = religionKeyOf(base.religion);
     if (k === "other" && base.religion !== "Other") return { ...base, religion: "Other", religionOther: base.religionOther || base.religion };
@@ -358,7 +360,7 @@ export default function MarriageBiodataMaker() {
   });
   const startKey = religionKeyOf(data.religion) || "other";
   const [tplId, setTplId] = useState(saved?.tpl || RELIGIONS[startKey].tpl);
-  const [lang, setLang] = useState(saved?.lang || "en");
+  const [lang, setLang] = useState(saved?.lang || landing?.lang || "en");
   const [invKey, setInvKey] = useState(saved?.inv || RELIGIONS[startKey].defInv);
   const [sym, setSym] = useState(saved?.sym || "none");
   const [hidden, setHidden] = useState(saved?.hidden || {});
@@ -553,15 +555,15 @@ export default function MarriageBiodataMaker() {
   return (
     <ToolShell
       full
-      badge="MARRIAGE BIODATA MAKER TOOL"
-      title="Marriage Biodata Maker"
-      subtitle="Fill in your details, add photos and pick from 40+ templates, including 2D and 3D designs. Download a print-ready biodata in English or Hindi."
+      badge={landing?.badge || "MARRIAGE BIODATA MAKER TOOL"}
+      title={landing?.h1 || "Marriage Biodata Maker"}
+      subtitle={landing?.subtitle || "Fill in your details, add photos and pick from 40+ templates, including 2D and 3D designs. Download a print-ready biodata in English or Hindi."}
       aboutHeading="About Marriage Biodata"
-      about={[
+      about={landing?.about || [
         { title: "What a good biodata includes", body: "Start with your name and photo, then add birth details, height, community, education, work, family and contact information. A short note about yourself and what you look for in a partner helps families understand you better." },
         { title: "Private and free", body: "Your details and photos are used only inside your browser to build the page. Nothing is uploaded, and you can clear everything with one click." },
       ]}
-      faqs={faqs}
+      faqs={landing?.faqs || faqs}
       faqDescription="Answers to common questions about making a marriage biodata online."
     >
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,520px)]">
@@ -718,6 +720,20 @@ export default function MarriageBiodataMaker() {
           </Card>
         </div>
       </div>
+
+      <section className="mt-10" aria-label="More biodata makers">
+        <Card>
+          <h2 className="text-lg font-extrabold text-slate-900">Biodata makers for every community</h2>
+          <p className="mt-1 text-sm text-slate-500">Choose the page that matches what you need. All of them are free, with no watermark.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[{ slug: "marriage-biodata-maker", h1: "Marriage Biodata Maker" }, ...biodataLanding].map((p) => (
+              <Link key={p.slug} to={`/${p.slug}`} className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:border-blue-500 hover:text-blue-700">
+                {p.h1.replace(/\s*\(.*$/, "").replace(/\s*–.*$/, "")}
+              </Link>
+            ))}
+          </div>
+        </Card>
+      </section>
     </ToolShell>
   );
 }
