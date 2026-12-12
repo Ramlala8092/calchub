@@ -1,3 +1,8 @@
+
+
+
+
+
 // Build-time prerender (no extra dependencies).
 // After `vite build`, this writes one static HTML file per route into dist/
 // with the right <title>, description, canonical, Open Graph tags, JSON-LD,
@@ -13,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { tools } from "../src/data/tools.js";
 import { SITE_URL, SITE_NAME, prioritySEO, staticPages } from "../src/data/seoMeta.js";
 import { biodataLanding } from "../src/data/biodataLanding.js";
+import { buildSlugFileMap, extractFaqs } from "./extractFaqs.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -29,6 +35,7 @@ const esc = (s = "") =>
 
 /* ---------- build the list of pages ---------- */
 const toolBySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
+const slugFiles = buildSlugFileMap(root);
 const pages = [];
 
 const staticPaths = ["/", "/tools", "/about", "/contact", "/privacy-policy", "/terms", "/disclaimer"];
@@ -51,6 +58,7 @@ for (const t of tools) {
     description: custom?.description || `${t.description} Use this free online tool on ${SITE_NAME}.`,
     h1: t.name,
     intro: t.description,
+    faqs: slugFiles[t.slug] ? extractFaqs(root, slugFiles[t.slug], tools) : [],
     kind: "tool",
     tool: t,
   });
@@ -96,7 +104,7 @@ function body(page) {
     if (page.about) {
       for (const a of page.about) html += `<h2>${esc(a.title)}</h2><p>${esc(a.body)}</p>`;
     }
-    if (page.faqs) {
+    if (page.faqs && page.faqs.length) {
       html += `<h2>Frequently Asked Questions</h2>`;
       for (const f of page.faqs) html += `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`;
     }
@@ -195,4 +203,7 @@ const sitemap =
   `\n</urlset>\n`;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap, "utf8");
 
+const withFaq = pages.filter((p) => p.kind === "tool" && p.faqs && p.faqs.length).length;
+console.log(`prerender: ${withFaq} tool pages got FAQ text in static HTML`);
 console.log(`prerender: wrote ${count} pages and sitemap.xml (${pages.length} URLs)`);
+

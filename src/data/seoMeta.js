@@ -281,9 +281,9 @@ export const prioritySEO = {
       "Solve quadratic equations ax²+bx+c=0 and find real or complex roots with the discriminant. Free quadratic equation solver.",
   },
   "matrix-calculator": {
-    title: "Matrix Calculator – Add, Multiply & Inverse | CalcHub",
+    title: "Matrix Calculator – Determinant, Inverse & Multiply | CalcHub",
     description:
-      "Free online matrix calculator for addition, subtraction, multiplication, determinant and inverse of 2x2 matrices.",
+      "Free online matrix calculator up to 6x6. Add, subtract, multiply, transpose and find determinant, inverse, rank and trace with instant results.",
   },
   "prime-number-checker": {
     title: "Prime Number Checker & Factorization Tool | CalcHub",
