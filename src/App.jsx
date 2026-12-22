@@ -75,6 +75,7 @@ import MarriageBiodataMaker from "./calculators/MarriageBiodataMaker";
 import { biodataLanding } from "./data/biodataLanding";
 import KundliMilan from "./calculators/KundliMilan";
 import JanamKundli from "./calculators/JanamKundli";
+import PersonalMuhuratFinder from "./calculators/PersonalMuhuratFinder";
 
 import { tools } from "./data/tools";
 
@@ -93,164 +94,165 @@ export default function App() {
       <GlobalScrollReveal />
       <SEOManager />
 
-    <Routes>
-      {/* Home Page */}
-      <Route path="/" element={<Home />} />
+      <Routes>
+        {/* Home Page */}
+        <Route path="/" element={<Home />} />
 
-      {/* About Page */}
-      <Route path="/about" element={<AboutPage />} />
+        {/* About Page */}
+        <Route path="/about" element={<AboutPage />} />
 
-      {/* Footer pages */}
-      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/terms" element={<TermsPage />} />
-      <Route path="/disclaimer" element={<DisclaimerPage />} />
-      <Route path="/contact" element={<ContactPage />} />
+        {/* Footer pages */}
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/disclaimer" element={<DisclaimerPage />} />
+        <Route path="/contact" element={<ContactPage />} />
 
-      {/* All Tools Page */}
-      <Route path="/tools" element={<ToolsPage />} />
+        {/* All Tools Page */}
+        <Route path="/tools" element={<ToolsPage />} />
 
-      {/* Calculator Pages */}
-      
-
-      <Route
-        path="/gst-calculator"
-        element={<GstCalculator />}
-      />
-
-      
-
-      {/* New Mathematics Calculators */}
-      <Route path="/scientific-calculator" element={<ScientificCalculator />} />
-      <Route path="/fraction-calculator" element={<FractionCalculator />} />
-      <Route path="/algebra-solver" element={<AlgebraSolver />} />
-      <Route path="/quadratic-equation-solver" element={<QuadraticEquationSolver />} />
-      <Route path="/matrix-calculator" element={<MatrixCalculator />} />
-      <Route path="/prime-number-checker" element={<PrimeNumberChecker />} />
+        {/* Calculator Pages */}
 
 
-      <Route path="/loan-emi-calculator" element={<LoanEmiCalculator />}/>
-      <Route path="/sip-calculator" element={<SipCalculator />} />
-      <Route path="/lumpsum-calculator" element={<LumpsumCalculator  />} />
-      <Route path="/swp-calculator" element={<SwpCalculator />} />
-      <Route path="/fd-calculator" element={<FdCalculator />} />
-      <Route path="/timetable-generator" element={<TimetableGenerator />} />
-      <Route path="/word-counter" element={<WordCounter />} />
-      <Route path="/password-generator" element={<StrongPasswordGenerator />} />
-      <Route path="/unit-converter" element={<IndianLandUnitConverter />}/>
-      <Route path="/image-compressor" element={<ImageCompressor />}/>
-      <Route path="/background-remover" element={<BackgroundRemover />}/>
-      <Route path="/photo-sheet-maker" element={<PhotoSheetMaker />}/>
-      <Route path="/qr-generator" element={<QrGenerator />}/>
-      <Route path="/ovulation-calculator" element={<OvulationPeriodTracker />} />
-      <Route path="/pregnancy-due-date-calculator" element={<PregnancyDueDateCalculator />}/>
-      <Route path="/water-intake-calculator" element={<WaterIntakeCalculator />}/>
-      <Route path="/calorie-calculator" element={<CalorieBMRCalculator />} />
-      <Route path="/bmi-calculator" element={<BMICalculator />} />
-      <Route path="/date-difference-calculator" element={<DateDifferenceCalculator />}/>
-      <Route path="/attendance-calculator" element={<CollegeAttendanceCalculator />}/>
-      <Route path="/cgpa-calculator" element={<CGPAConverter />}/>
-      <Route path="/percentage-calculator" element={<PercentageCalculator  />} />
-      <Route path="/age-calculator" element={<ExactAgeCalculator  />} />
-      <Route path="/electricity-calculator" element={<ElectricityBillCalculator  />} />
-      <Route path="/fuel-cost-calculator" element={<FuelCostMileageCalculator   />} />
-      <Route path="/split-bill-calculator" element={<SplitBillTipCalculator    />} />
-      <Route path="/profit-margin-calculator" element={<ProfitMarginMarkupCalculator     />} />
-      <Route path="/discount-calculator" element={<DiscountCalculator    />} />
-      <Route path="/inflation-calculator" element={<InflationCalculator />} />
-      <Route path="/gratuity-calculator" element={<GratuityCalculator />} />
-      <Route path="/income-tax-calculator" element={<IncomeTaxCalculator />} />
-      <Route path="/salary-calculator" element={<InHandSalaryCalculator />}/>
-      <Route path="/interest-calculator" element={<SimpleCompoundInterestCalculator />}/>
-      <Route path="/ppf-calculator" element={<PPFCalculator />} />
-      <Route path="/rd-calculator" element={<RDCalculator />} />
+        <Route
+          path="/gst-calculator"
+          element={<GstCalculator />}
+        />
 
 
-      {/* New tools */}
-      <Route path="/home-loan-eligibility-calculator" element={<HomeLoanEligibilityCalculator />} />
-      <Route path="/hra-exemption-calculator" element={<HraExemptionCalculator />} />
-      <Route path="/stamp-duty-calculator" element={<StampDutyCalculator />} />
-      <Route path="/epf-nps-calculator" element={<EpfNpsCalculator />} />
-      <Route path="/credit-card-interest-calculator" element={<CreditCardInterestCalculator />} />
-      <Route path="/salary-hike-calculator" element={<SalaryHikeCtcCalculator />} />
-      <Route path="/currency-converter" element={<CurrencyConverter />} />
-      <Route path="/gold-silver-calculator" element={<GoldSilverCalculator />} />
-      <Route path="/group-expense-splitter" element={<GroupExpenseSplitter />} />
-      <Route path="/event-budget-planner" element={<EventBudgetPlanner />} />
-      <Route path="/pomodoro-study-planner" element={<PomodoroStudyPlanner />} />
-      <Route path="/universal-unit-converter" element={<UniversalUnitConverter />} />
-      <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
-      <Route path="/random-picker" element={<RandomPicker />} />
-      <Route path="/text-case-converter" element={<TextCaseConverter />} />
-      <Route path="/pdf-tools" element={<PdfTools />} />
-      <Route path="/marriage-biodata-maker" element={<MarriageBiodataMaker />} />
-      {/* SEO landing pages for the biodata maker */}
-      {biodataLanding.map((page) => (
-        <Route key={page.slug} path={`/${page.slug}`} element={<MarriageBiodataMaker landing={page} />} />
-      ))}
-      <Route path="/kundli-milan" element={<KundliMilan />} />
-      <Route path="/janam-kundli" element={<JanamKundli />} />
+
+        {/* New Mathematics Calculators */}
+        <Route path="/scientific-calculator" element={<ScientificCalculator />} />
+        <Route path="/fraction-calculator" element={<FractionCalculator />} />
+        <Route path="/algebra-solver" element={<AlgebraSolver />} />
+        <Route path="/quadratic-equation-solver" element={<QuadraticEquationSolver />} />
+        <Route path="/matrix-calculator" element={<MatrixCalculator />} />
+        <Route path="/prime-number-checker" element={<PrimeNumberChecker />} />
 
 
-      {/* Other Calculator Pages */}
-      {tools
-        .filter(
-          (tool) =>
-            ![
-              "sip-calculator",
-              "gst-calculator",
-              "qr-generator",
-              "scientific-calculator",
-              "fraction-calculator",
-              "algebra-solver",
-              "quadratic-equation-solver",
-              "matrix-calculator",
-              "prime-number-checker",
-              "background-remover",
-              "photo-sheet-maker",
-              "home-loan-eligibility-calculator",
-              "hra-exemption-calculator",
-              "stamp-duty-calculator",
-              "epf-nps-calculator",
-              "credit-card-interest-calculator",
-              "salary-hike-calculator",
-              "currency-converter",
-              "gold-silver-calculator",
-              "group-expense-splitter",
-              "event-budget-planner",
-              "pomodoro-study-planner",
-              "universal-unit-converter",
-              "time-zone-converter",
-              "random-picker",
-              "text-case-converter",
-              "pdf-tools",
-              "marriage-biodata-maker",
-            ].includes(tool.slug)
-        )
-        .map((tool) => {
-          const Page =
-            placeholderModules[
+        <Route path="/loan-emi-calculator" element={<LoanEmiCalculator />} />
+        <Route path="/sip-calculator" element={<SipCalculator />} />
+        <Route path="/lumpsum-calculator" element={<LumpsumCalculator />} />
+        <Route path="/swp-calculator" element={<SwpCalculator />} />
+        <Route path="/fd-calculator" element={<FdCalculator />} />
+        <Route path="/timetable-generator" element={<TimetableGenerator />} />
+        <Route path="/word-counter" element={<WordCounter />} />
+        <Route path="/password-generator" element={<StrongPasswordGenerator />} />
+        <Route path="/unit-converter" element={<IndianLandUnitConverter />} />
+        <Route path="/image-compressor" element={<ImageCompressor />} />
+        <Route path="/background-remover" element={<BackgroundRemover />} />
+        <Route path="/photo-sheet-maker" element={<PhotoSheetMaker />} />
+        <Route path="/qr-generator" element={<QrGenerator />} />
+        <Route path="/ovulation-calculator" element={<OvulationPeriodTracker />} />
+        <Route path="/pregnancy-due-date-calculator" element={<PregnancyDueDateCalculator />} />
+        <Route path="/water-intake-calculator" element={<WaterIntakeCalculator />} />
+        <Route path="/calorie-calculator" element={<CalorieBMRCalculator />} />
+        <Route path="/bmi-calculator" element={<BMICalculator />} />
+        <Route path="/date-difference-calculator" element={<DateDifferenceCalculator />} />
+        <Route path="/attendance-calculator" element={<CollegeAttendanceCalculator />} />
+        <Route path="/cgpa-calculator" element={<CGPAConverter />} />
+        <Route path="/percentage-calculator" element={<PercentageCalculator />} />
+        <Route path="/age-calculator" element={<ExactAgeCalculator />} />
+        <Route path="/electricity-calculator" element={<ElectricityBillCalculator />} />
+        <Route path="/fuel-cost-calculator" element={<FuelCostMileageCalculator />} />
+        <Route path="/split-bill-calculator" element={<SplitBillTipCalculator />} />
+        <Route path="/profit-margin-calculator" element={<ProfitMarginMarkupCalculator />} />
+        <Route path="/discount-calculator" element={<DiscountCalculator />} />
+        <Route path="/inflation-calculator" element={<InflationCalculator />} />
+        <Route path="/gratuity-calculator" element={<GratuityCalculator />} />
+        <Route path="/income-tax-calculator" element={<IncomeTaxCalculator />} />
+        <Route path="/salary-calculator" element={<InHandSalaryCalculator />} />
+        <Route path="/interest-calculator" element={<SimpleCompoundInterestCalculator />} />
+        <Route path="/ppf-calculator" element={<PPFCalculator />} />
+        <Route path="/rd-calculator" element={<RDCalculator />} />
+
+
+        {/* New tools */}
+        <Route path="/home-loan-eligibility-calculator" element={<HomeLoanEligibilityCalculator />} />
+        <Route path="/hra-exemption-calculator" element={<HraExemptionCalculator />} />
+        <Route path="/stamp-duty-calculator" element={<StampDutyCalculator />} />
+        <Route path="/epf-nps-calculator" element={<EpfNpsCalculator />} />
+        <Route path="/credit-card-interest-calculator" element={<CreditCardInterestCalculator />} />
+        <Route path="/salary-hike-calculator" element={<SalaryHikeCtcCalculator />} />
+        <Route path="/currency-converter" element={<CurrencyConverter />} />
+        <Route path="/gold-silver-calculator" element={<GoldSilverCalculator />} />
+        <Route path="/group-expense-splitter" element={<GroupExpenseSplitter />} />
+        <Route path="/event-budget-planner" element={<EventBudgetPlanner />} />
+        <Route path="/pomodoro-study-planner" element={<PomodoroStudyPlanner />} />
+        <Route path="/universal-unit-converter" element={<UniversalUnitConverter />} />
+        <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
+        <Route path="/random-picker" element={<RandomPicker />} />
+        <Route path="/text-case-converter" element={<TextCaseConverter />} />
+        <Route path="/pdf-tools" element={<PdfTools />} />
+        <Route path="/marriage-biodata-maker" element={<MarriageBiodataMaker />} />
+        {/* SEO landing pages for the biodata maker */}
+        {biodataLanding.map((page) => (
+          <Route key={page.slug} path={`/${page.slug}`} element={<MarriageBiodataMaker landing={page} />} />
+        ))}
+        <Route path="/kundli-milan" element={<KundliMilan />} />
+        <Route path="/janam-kundli" element={<JanamKundli />} />
+        <Route path="/personal-muhurat-finder" element={<PersonalMuhuratFinder />} />
+
+
+        {/* Other Calculator Pages */}
+        {tools
+          .filter(
+            (tool) =>
+              ![
+                "sip-calculator",
+                "gst-calculator",
+                "qr-generator",
+                "scientific-calculator",
+                "fraction-calculator",
+                "algebra-solver",
+                "quadratic-equation-solver",
+                "matrix-calculator",
+                "prime-number-checker",
+                "background-remover",
+                "photo-sheet-maker",
+                "home-loan-eligibility-calculator",
+                "hra-exemption-calculator",
+                "stamp-duty-calculator",
+                "epf-nps-calculator",
+                "credit-card-interest-calculator",
+                "salary-hike-calculator",
+                "currency-converter",
+                "gold-silver-calculator",
+                "group-expense-splitter",
+                "event-budget-planner",
+                "pomodoro-study-planner",
+                "universal-unit-converter",
+                "time-zone-converter",
+                "random-picker",
+                "text-case-converter",
+                "pdf-tools",
+                "marriage-biodata-maker",
+              ].includes(tool.slug)
+          )
+          .map((tool) => {
+            const Page =
+              placeholderModules[
               `./calculators/placeholders/${tool.slug}.jsx`
-            ];
+              ];
 
-          if (!Page) {
-            console.warn(
-              `Page not found for: ${tool.slug}`
+            if (!Page) {
+              console.warn(
+                `Page not found for: ${tool.slug}`
+              );
+              return null;
+            }
+
+            return (
+              <Route
+                key={tool.slug}
+                path={`/${tool.slug}`}
+                element={<Page />}
+              />
             );
-            return null;
-          }
+          })}
 
-          return (
-            <Route
-              key={tool.slug}
-              path={`/${tool.slug}`}
-              element={<Page />}
-            />
-          );
-        })}
-
-      {/* 404 */}
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        {/* 404 */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </>
   );
 }

@@ -1,6 +1,7 @@
 // SEO landing pages for the Marriage Biodata Maker.
 // Pure data (no JSX) so the build-time prerender script can read it too.
 // Each page reuses the same tool but has its own URL, title, text and FAQs.
+import { biodataLandingExtra } from "./biodataLandingExtra.js";
 
 const common = {
   badge: "FREE MARRIAGE BIODATA MAKER",
@@ -212,6 +213,6 @@ export const biodataLanding = [
       { q: "Meri details safe hain?", a: "Haan. Sab kuch aapke browser me hi banta hai, kahin upload nahi hota." },
     ],
   },
+  ...biodataLandingExtra,
 ].map((p) => ({ ...common, ...p }));
-
 export const biodataLandingSlugs = biodataLanding.map((p) => p.slug);

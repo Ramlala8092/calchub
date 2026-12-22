@@ -16,6 +16,10 @@ const FONT_URL =
 
 const MAX_GALLERY = 2;
 
+const DEFAULT_TITLE = "Marriage Biodata Maker – Free, With Photo, PDF | CalcHub";
+const DEFAULT_DESCRIPTION =
+  "Make a marriage biodata online for free. Add photo, pick from 40+ templates, choose Hindi or English and download PDF or image without watermark.";
+
 const faqs = [
   { q: "How do I make a marriage biodata online?", a: "Fill in your personal, education, family and contact details, add a photo, choose one of the 40+ templates and press Download. The preview updates as you type." },
   { q: "Can I make the biodata in Hindi?", a: "Yes. Switch the language to Hindi and all the headings and labels change to Hindi. Type your answers in Hindi too if you want the whole page in Hindi." },
@@ -98,7 +102,7 @@ function Rows({ rows, t, cols = 2, stacked }) {
     <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, columnGap: "1.6em" }}>
       {rows.map(([l, v]) => (
         <div key={l} style={{ display: "flex", flexDirection: stacked ? "column" : "row", gap: stacked ? "0.05em" : "0.4em", padding: "0.17em 0", lineHeight: 1.35 }}>
-          <span style={{ width: stacked ? "auto" : "7.6em", flexShrink: 0, fontWeight: 600, color: t.page.accent, fontSize: stacked ? "0.88em" : "1em" }}>{l}{stacked ? "" : ""}</span>
+          <span style={{ width: stacked ? "auto" : "7.6em", flexShrink: 0, fontWeight: 600, color: t.page.accent, fontSize: stacked ? "0.88em" : "1em" }}>{l}</span>
           <span style={{ flex: 1, minWidth: 0, whiteSpace: "pre-line", overflowWrap: "anywhere" }}>{stacked ? v : `: ${v}`}</span>
         </div>
       ))}
@@ -176,7 +180,7 @@ function PageContent({ t, d, lang, inv, sym, photo, shape, zoom, ox, oy }) {
           {ph(7.4)}
           <div>
             <div style={{ fontSize: "0.95em", opacity: 0.9, letterSpacing: "0.05em" }}>{title}</div>
-            <div style={{ fontSize: "2em", fontWeight: 700, lineHeight: 1.15 }}>{d.name || "Your Name"}</div>
+            <div style={{ fontSize: "2em", fontWeight: 700, lineHeight: 1.15 }}>{d.name || (lang === "hi" ? "नाम" : "Your Name")}</div>
             {sub && <div style={{ marginTop: "0.2em", opacity: 0.92 }}>{sub}</div>}
           </div>
         </div>
@@ -404,6 +408,20 @@ export default function MarriageBiodataMaker({ landing } = {}) {
     if (nk !== rk) applyReligionDefaults(nk);
   };
 
+  // each landing page applies its own language and religion, even with saved data
+  useEffect(() => {
+    if (!landing) return;
+    if (landing.lang) setLang(landing.lang);
+    const key = landing.religionKey;
+    if (key && key !== rk) changeReligion(RELIGIONS[key].en);
+  }, [landing]);
+
+  // SEO: page title and meta description
+  useEffect(() => {
+    document.title = landing?.title || DEFAULT_TITLE;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", landing?.description || DEFAULT_DESCRIPTION);
+  }, [landing]);
+
   const isShown = (k) => !hidden[k];
   const toggleShown = (k) => setHidden((h) => ({ ...h, [k]: !h[k] }));
   const setAllShown = (keys, shown) => setHidden((h) => { const n = { ...h }; keys.forEach((k) => { if (shown) delete n[k]; else n[k] = true; }); return n; });
@@ -472,6 +490,8 @@ export default function MarriageBiodataMaker({ landing } = {}) {
     return toPng(pageRef.current, { pixelRatio: 2, cacheBust: true, width: W, height: H });
   };
   const run = async (kind) => {
+    // open the print window immediately, while it still counts as a user click
+    const w = kind === "print" ? window.open("", "_blank") : null;
     setBusy(kind);
     try {
       const url = await render();
@@ -480,16 +500,15 @@ export default function MarriageBiodataMaker({ landing } = {}) {
         const a = document.createElement("a"); a.href = url; a.download = `${base}.png`; a.click();
       } else if (kind === "pdf") {
         const pdf = new jsPDF("p", "mm", "a4");
-        pdf.addImage(url, "PNG", 0, 0, 210, 297);
+        pdf.addImage(url, "PNG", 0, 0, 210, 297, undefined, "FAST");
         pdf.save(`${base}.pdf`);
-      } else {
-        const w = window.open("", "_blank");
-        if (w) {
-          w.document.write(`<html><head><title>Marriage Biodata</title><style>@page{size:A4;margin:0}html,body{margin:0}img{width:100vw;display:block}</style></head><body><img src="${url}" onload="setTimeout(function(){window.print()},200)"/></body></html>`);
-          w.document.close();
-        }
+      } else if (w) {
+        w.document.write(`<html><head><title>Marriage Biodata</title><style>@page{size:A4;margin:0}html,body{margin:0}img{width:100vw;display:block}</style></head><body><img src="${url}" onload="setTimeout(function(){window.print()},200)"/></body></html>`);
+        w.document.close();
       }
-    } catch { /* export failed, button re-enables */ }
+    } catch {
+      w?.close(); // export failed, button re-enables
+    }
     setBusy("");
   };
 

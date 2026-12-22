@@ -6,3 +6,6 @@ export const tools=[
 ['kundli-milan','Kundli Milan (Guna Milan)','QR & Daily Tools','Check marriage compatibility out of 36 gunas with dosha checks, in Hindi or English.','HeartHandshake'],
 ['janam-kundli','Janam Kundli Generator (जन्म कुंडली)','QR & Daily Tools','Make your birth chart with planet positions, Dasha, Manglik and Sade Sati check, in Hindi or English.','Sparkles']
 ].map(([slug,name,category,description,icon])=>({slug,name,category,description,icon}));
+['personal-muhurat-finder','Personal Muhurat Finder','QR & Daily Tools','Find Panchang-based timings for marriage, Griha Pravesh, vehicle purchase and more.','CalendarHeart']
+
+
