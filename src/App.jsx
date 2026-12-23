@@ -76,6 +76,7 @@ import { biodataLanding } from "./data/biodataLanding";
 import KundliMilan from "./calculators/KundliMilan";
 import JanamKundli from "./calculators/JanamKundli";
 import PersonalMuhuratFinder from "./calculators/PersonalMuhuratFinder";
+import StudyNotesTool from "./calculators/StudyNotesTool";
 
 import { tools } from "./data/tools";
 
@@ -191,7 +192,7 @@ export default function App() {
         <Route path="/kundli-milan" element={<KundliMilan />} />
         <Route path="/janam-kundli" element={<JanamKundli />} />
         <Route path="/personal-muhurat-finder" element={<PersonalMuhuratFinder />} />
-
+        <Route path="/ai-study-notes" element={<StudyNotesTool />} />
 
         {/* Other Calculator Pages */}
         {tools
