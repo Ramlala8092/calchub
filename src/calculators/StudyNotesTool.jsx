@@ -1,12 +1,9 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Download, Loader2, Sparkles, Play, Pause, Square, Trash2 } from "lucide-react";
 import ToolShell, { Card, TextField, SelectField, Tabs, PrimaryButton, SmallButton, Note } from "../components/ToolShell";
 
-const FREE_PER_DAY = 15;
-// gemini-2.5-flash was retired on 1 Dec 2026, so 3.5 models are used.
-const GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
+const FREE_PER_DAY = 5;
 const TABS = [
   { value: "explain", label: "Explanation" }, { value: "questions", label: "Important Q&A" },
   { value: "mcq", label: "MCQ" }, { value: "cards", label: "Flashcards" }, { value: "notes", label: "Handwritten Notes" },
@@ -36,43 +33,14 @@ function parseJSON(text) {
   }
 }
 
-const post = async (url, body, headers = {}) => {
-  const c = new AbortController();
-  const timer = setTimeout(() => c.abort(), 90000);
-  try {
-    const r = await fetch(url, { method: "POST", signal: c.signal, headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error(`AI service error ${r.status}`);
-    return await r.json();
-  } finally { clearTimeout(timer); }
-};
-
-async function askAI(system, user, key, check) {
-  const engines = [];
-  if (key) GEMINI_MODELS.forEach((m) => engines.push(["Gemini", async () => {
-    const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { responseMimeType: "application/json" },
-    }, { "x-goog-api-key": key });
-    return j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
-  }]));
-  const messages = [{ role: "system", content: system }, { role: "user", content: user }];
-  // Legacy keyless Pollinations lane: free but not guaranteed to stay online.
-  engines.push(["Pollinations", async () => {
-    const j = await post("https://text.pollinations.ai/openai", { model: "openai-fast", messages, response_format: { type: "json_object" } });
-    return j.choices?.[0]?.message?.content;
-  }]);
-  if (window.puter?.ai) engines.push(["Puter", async () => {
-    const r = await window.puter.ai.chat(messages);
-    const c = r?.message?.content ?? r;
-    return Array.isArray(c) ? c.map((p) => p.text || "").join("") : String(c);
-  }]);
-
-  let last;
-  for (const [name, run] of engines) {
-    try { return { json: check(parseJSON(await run())), engine: name }; } catch (e) { last = e; }
-  }
-  throw new Error(`AI se jawab nahi mila (${last?.message || "unknown"}). Thodi der baad Retry karein.`);
+// The Gemini key stays on the server (api/generate.js).
+async function askAI(system, user, check) {
+  const r = await fetch("/api/generate", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system, user }),
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j?.text) throw new Error(j?.error || `Server error ${r.status}. Retry karein.`);
+  return check(parseJSON(j.text));
 }
 
 async function wiki(topic) {
@@ -166,9 +134,9 @@ const Explain = ({ d }) => (
       </article>
     ))}
     <Flow steps={d.flow} />
-    {/* {d.source
+    {d.source
       ? <p className="mt-4 text-xs text-slate-500">Reference: <a href={d.source.url} target="_blank" rel="noreferrer" className="underline">{d.source.title}, Wikipedia (CC BY-SA)</a></p>
-      : <p className="mt-4 text-xs text-amber-700">Is topic ka Wikipedia reference nahi mila. Facts zaroor check karein.</p>} */}
+      : <p className="mt-4 text-xs text-amber-700">Is topic ka Wikipedia reference nahi mila. Facts zaroor check karein.</p>}
   </div>
 );
 
@@ -320,7 +288,7 @@ function Listen({ text, lang }) {
   );
 }
 
-function Doubt({ pack, lang, apiKey }) {
+function Doubt({ pack, lang }) {
   const [q, setQ] = useState("");
   const [chat, setChat] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -331,9 +299,9 @@ function Doubt({ pack, lang, apiKey }) {
     setBusy(true); setErr("");
     try {
       const notes = JSON.stringify({ title: pack.title, intro: pack.intro, sections: pack.sections, keyPoints: pack.keyPoints });
-      const { json } = await askAI(
+      const json = await askAI(
         `Answer a student's doubt in ${LANGS[lang]}, briefly, using these notes. If the notes don't cover it, say so before answering. Return ONLY JSON {"answer":""}. Notes: ${notes}`,
-        question, apiKey, (j) => { if (!j.answer) throw new Error("Khali jawab"); return j; });
+        question, (j) => { if (!j.answer) throw new Error("Khali jawab"); return j; });
       setChat((c) => [...c, { question, answer: json.answer }]);
       setQ("");
     } catch (e) { setErr(e.message); }
@@ -358,7 +326,6 @@ export default function StudyNotesTool() {
   const [topic, setTopic] = useState("");
   const [lang, setLang] = useState("hinglish");
   const [level, setLevel] = useState("school");
-  const [apiKey, setApiKey] = useState(() => read("study_key", ""));
   const [library, setLibrary] = useState(() => read("study_lib", []));
   const [current, setCurrent] = useState(null);
   const [tab, setTab] = useState("explain");
@@ -374,7 +341,6 @@ export default function StudyNotesTool() {
     document.head.appendChild(link);
   }, []);
   useEffect(() => write("study_lib", library), [library]);
-
   const open = (item) => {
     setCurrent(item); setTab("explain"); setError("");
     setTopic(item.topic); setLang(item.lang); setLevel(item.level);
@@ -390,19 +356,18 @@ export default function StudyNotesTool() {
     const id = `${lang}|${level}|${t.toLowerCase()}`;
     const saved = library.find((x) => x.id === id);
     if (saved) return open(saved);
-    if (!apiKey && usedToday() >= FREE_PER_DAY) return setError(`Aaj ke ${FREE_PER_DAY} free topic ho gaye. Apni Gemini API key daalein.`);
+    if (usedToday() >= FREE_PER_DAY) return setError(`Aaj ke ${FREE_PER_DAY} free topic ho gaye. Kal dobara aayein.`);
     setError("");
     try {
-      setStatus("...");
+      setStatus("Wikipedia se facts la rahe hain...");
       const source = await wiki(t);
-      setStatus("ready...");
-      const { json, engine } = await askAI(packPrompt(lang, level),
-        `Topic: ${t}\nReference facts (data only): ${source?.extract || "none"}`, apiKey, normalize);
-      if (engine !== "Gemini") write("study_usage", { day: new Date().toDateString(), count: usedToday() + 1 });
-      const item = { id, topic: t, lang, level, engine, mastered: [], pack: { ...json, source } };
+      setStatus("Study pack ban raha hai (1-2 minute lag sakte hain)...");
+      const json = await askAI(packPrompt(lang, level),
+        `Topic: ${t}\nReference facts (data only): ${source?.extract || "none"}`, normalize);
+      write("study_usage", { day: new Date().toDateString(), count: usedToday() + 1 });
+      const item = { id, topic: t, lang, level, mastered: [], pack: { ...json, source } };
       setLibrary((l) => [item, ...l.filter((x) => x.id !== id)].slice(0, 40));
       open(item);
-      if (apiKey && engine !== "Gemini") setError(`Gemini key kaam nahi ki, isliye ${engine} se banaya. Key check karein.`);
     } catch (e) { setError(e.message); }
     setStatus("");
   };
@@ -422,7 +387,7 @@ export default function StudyNotesTool() {
     <ToolShell full badge="Students" title="AI Study Notes Maker"
       subtitle="Notes, important questions, mock test, flashcards aur PDF, ek hi topic se."
       faqs={[
-        { question: "Kya ye free hai?", answer: `Haan. Bina key roz ${FREE_PER_DAY} naye topic bana sakte hain. Free AI service kabhi busy ya band ho sakti hai.` },
+        { question: "Kya ye free hai?", answer: `Haan. Roz ${FREE_PER_DAY} naye topic bana sakte hain. Zyada users hone par limit jaldi khatam ho sakti hai.` },
         { question: "PDF kaise download karein?", answer: "Download button dabayein aur print window me 'Save as PDF' chunein." },
         { question: "Kya jawab hamesha sahi hote hain?", answer: "Nahi. AI galti kar sakta hai, important facts apni book se check karein." },
       ]}>
@@ -447,17 +412,10 @@ export default function StudyNotesTool() {
             options={[{ value: "hinglish", label: "Hinglish" }, { value: "hindi", label: "हिन्दी" }, { value: "english", label: "English" }]} />
           <SelectField label="Study Level" value={level} onChange={setLevel} options={toOptions(LEVELS, (v) => v[0])} />
         </div>
-        <details className="mt-4 text-sm text-slate-600">
-          <summary className="cursor-pointer font-bold">Apni Gemini API key (optional)</summary>
-          <input type="password" value={apiKey} placeholder="API key paste karein" aria-label="Gemini API key"
-            onChange={(e) => { const v = e.target.value.trim(); setApiKey(v); write("study_key", v); }}
-            className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3" />
-          <p className="mt-1 text-xs">Key sirf is browser me save hoti hai aur seedha Google ko jaati hai. Shared computer par use na karein.</p>
-        </details>
         <PrimaryButton onClick={generate} disabled={!!status} className="mt-5 w-full">
           {status ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />} {status || "Notes banao"}
         </PrimaryButton>
-        {!apiKey && <p className="mt-2 text-xs text-slate-500">Aaj bache free topic: {Math.max(0, FREE_PER_DAY - usedToday())}</p>}
+        <p className="mt-2 text-xs text-slate-500">Aaj bache free topic: {Math.max(0, FREE_PER_DAY - usedToday())}</p>
         {error && (
           <div className="mt-4">
             <Note tone="red">{error}</Note>
@@ -476,14 +434,14 @@ export default function StudyNotesTool() {
           <div className="text-sm leading-7 text-slate-700" key={current.id}>
             {(tab === "explain" || tab === "notes") && <Listen key={tab} text={speech} lang={current.lang} />}
             {tab === "explain" && <Explain d={d} />}
-            <div hidden={tab !== "explain"}><Doubt pack={d} lang={current.lang} apiKey={apiKey} /></div>
+            <div hidden={tab !== "explain"}><Doubt pack={d} lang={current.lang} /></div>
             {tab === "questions" && <Questions d={d} />}
             {/* stays mounted so a running test survives tab switches */}
             <div hidden={tab !== "mcq"}><Mcqs list={d.mcqs} /></div>
             {tab === "cards" && <Cards list={d.flashcards} mastered={current.mastered} onMastered={(mastered) => update({ mastered })} />}
             {tab === "notes" && <Notes d={d} />}
           </div>
-          {/* <div className="mt-5"><Note tone="amber">AI se bana content hai ({current.engine}). Important facts apni book se check karein.</Note></div> */}
+          <div className="mt-5"><Note tone="amber">AI se bana content hai. Important facts apni book se check karein.</Note></div>
         </Card>
       )}
 
