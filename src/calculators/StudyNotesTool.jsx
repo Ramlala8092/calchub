@@ -134,9 +134,9 @@ const Explain = ({ d }) => (
       </article>
     ))}
     <Flow steps={d.flow} />
-    {d.source
+    {/* {d.source
       ? <p className="mt-4 text-xs text-slate-500">Reference: <a href={d.source.url} target="_blank" rel="noreferrer" className="underline">{d.source.title}, Wikipedia (CC BY-SA)</a></p>
-      : <p className="mt-4 text-xs text-amber-700">Is topic ka Wikipedia reference nahi mila. Facts zaroor check karein.</p>}
+      : <p className="mt-4 text-xs text-amber-700">Is topic ka Wikipedia reference nahi mila. Facts zaroor check karein.</p>} */}
   </div>
 );
 
@@ -361,7 +361,7 @@ export default function StudyNotesTool() {
     try {
       setStatus("Wikipedia se facts la rahe hain...");
       const source = await wiki(t);
-      setStatus("Study pack ban raha hai (1-2 minute lag sakte hain)...");
+      // setStatus("Study pack ban raha hai (1-2 minute lag sakte hain)...");
       const json = await askAI(packPrompt(lang, level),
         `Topic: ${t}\nReference facts (data only): ${source?.extract || "none"}`, normalize);
       write("study_usage", { day: new Date().toDateString(), count: usedToday() + 1 });
@@ -413,7 +413,7 @@ export default function StudyNotesTool() {
           <SelectField label="Study Level" value={level} onChange={setLevel} options={toOptions(LEVELS, (v) => v[0])} />
         </div>
         <PrimaryButton onClick={generate} disabled={!!status} className="mt-5 w-full">
-          {status ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />} {status || "Notes banao"}
+          {status ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />} {status || "Generate Notes"}
         </PrimaryButton>
         <p className="mt-2 text-xs text-slate-500">Aaj bache free topic: {Math.max(0, FREE_PER_DAY - usedToday())}</p>
         {error && (
@@ -441,7 +441,7 @@ export default function StudyNotesTool() {
             {tab === "cards" && <Cards list={d.flashcards} mastered={current.mastered} onMastered={(mastered) => update({ mastered })} />}
             {tab === "notes" && <Notes d={d} />}
           </div>
-          <div className="mt-5"><Note tone="amber">AI se bana content hai. Important facts apni book se check karein.</Note></div>
+          {/* <div className="mt-5"><Note tone="amber">AI se bana content hai. Important facts apni book se check karein.</Note></div> */}
         </Card>
       )}
 
