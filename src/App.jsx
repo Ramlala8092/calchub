@@ -53,6 +53,7 @@ import InHandSalaryCalculator from "./calculators/InHandSalaryCalculator";
 import SimpleCompoundInterestCalculator from "./calculators/SimpleCompoundInterestCalculator";
 import PPFCalculator from "./calculators/PPFCalculator";
 import RDCalculator from "./calculators/RDCalculator";
+import ResumeMaker from "./calculators/ResumeMaker";
 
 
 import HomeLoanEligibilityCalculator from "./calculators/HomeLoanEligibilityCalculator";
@@ -185,6 +186,7 @@ export default function App() {
         <Route path="/text-case-converter" element={<TextCaseConverter />} />
         <Route path="/pdf-tools" element={<PdfTools />} />
         <Route path="/marriage-biodata-maker" element={<MarriageBiodataMaker />} />
+        <Route path="/resume-maker" element={<ResumeMaker />} />
         {/* SEO landing pages for the biodata maker */}
         {biodataLanding.map((page) => (
           <Route key={page.slug} path={`/${page.slug}`} element={<MarriageBiodataMaker landing={page} />} />
@@ -224,6 +226,7 @@ export default function App() {
                 "universal-unit-converter",
                 "time-zone-converter",
                 "random-picker",
+                "resume-maker",
                 "text-case-converter",
                 "pdf-tools",
                 "marriage-biodata-maker",

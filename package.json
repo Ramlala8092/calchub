@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19",
+    "docx": "^9.21.0",
     "html-to-image": "^1.11.11",
     "jspdf": "^2.5.2",
     "lucide-react": "^0.468.0",
