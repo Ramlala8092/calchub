@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { Download, MessageCircle } from "lucide-react";
 import { toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
+import * as Astronomy from "astronomy-engine";
 import ToolShell, { Card, SelectField, Tabs, PrimaryButton, SmallButton, CopyButton, Note, inputClass } from "../components/ToolShell";
 
 /* ───────────── Janam Kundli engine (sidereal, Lahiri, whole-sign houses) ───────────── */
@@ -793,3 +794,6 @@ export default function JanamKundli() {
     </ToolShell>
   );
 }
+
+
+

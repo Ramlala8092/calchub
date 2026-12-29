@@ -78,7 +78,8 @@ import KundliMilan from "./calculators/KundliMilan";
 import JanamKundli from "./calculators/JanamKundli";
 import PersonalMuhuratFinder from "./calculators/PersonalMuhuratFinder";
 import StudyNotesTool from "./calculators/StudyNotesTool";
-
+import ScrollToTop from "./components/ScrollToTop";
+import InvitationVideoMaker from "./calculators/InvitationVideoMaker";
 import { tools } from "./data/tools";
 
 // Load all placeholder calculator pages
@@ -93,6 +94,7 @@ const placeholderModules = import.meta.glob(
 export default function App() {
   return (
     <>
+      <ScrollToTop />
       <GlobalScrollReveal />
       <SEOManager />
 
@@ -195,6 +197,8 @@ export default function App() {
         <Route path="/janam-kundli" element={<JanamKundli />} />
         <Route path="/personal-muhurat-finder" element={<PersonalMuhuratFinder />} />
         <Route path="/ai-study-notes" element={<StudyNotesTool />} />
+        {/* <Route path="/new-year-wishes-maker" element={<NewYearWishesMaker />} /> */}
+        <Route path="/invitation-video-maker" element={<InvitationVideoMaker />} />
 
         {/* Other Calculator Pages */}
         {tools

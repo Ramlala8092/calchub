@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "@ffmpeg/util": "^0.13.0",
     "astronomy-engine": "^2.1.19",
     "docx": "^9.21.0",
     "html-to-image": "^1.11.11",

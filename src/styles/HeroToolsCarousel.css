@@ -1,0 +1,406 @@
+
+/* =====================================
+   CALCHUB HERO TOOL CARD
+   FINAL LANDSCAPE DESIGN
+===================================== */
+
+/* RIGHT SIDE - USE FULL GRID COLUMN */
+.hero-tool-carousel {
+  position: relative !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+
+  /* IMPORTANT: Do not use 52% here */
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 320px !important;
+
+  margin: 0 !important;
+  padding: 20px 10px 20px 0 !important;
+
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* MAIN LANDSCAPE CARD */
+.hero-tool-card {
+  position: relative;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+
+  width: 100% !important;
+  max-width: 600px !important;
+  height: 260px !important;
+  min-height: 260px !important;
+
+  flex-shrink: 0;
+
+  padding: 22px 25px !important;
+  box-sizing: border-box !important;
+
+  overflow: hidden !important;
+  text-decoration: none !important;
+  color: #ffffff !important;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(0, 150, 255, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #071a32 0%,
+      #081b2d 55%,
+      #052b25 100%
+    );
+
+  border: 1px solid rgba(37, 150, 255, 0.8);
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 0 2px rgba(37, 99, 235, 0.12),
+    0 15px 45px rgba(37, 99, 235, 0.16),
+    0 0 35px rgba(16, 185, 129, 0.10);
+
+  animation: heroToolSlideIn 0.7s
+    cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  transition: box-shadow 0.3s ease;
+}
+
+.hero-tool-card:hover {
+  box-shadow:
+    0 18px 55px rgba(37, 99, 235, 0.23),
+    0 0 35px rgba(16, 185, 129, 0.18);
+}
+
+/* CARD ANIMATION */
+@keyframes heroToolSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* TOP SECTION */
+.hero-card-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  width: 100%;
+  min-width: 0;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.hero-card-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+
+  color: #38bdf8;
+
+  background: linear-gradient(
+    145deg,
+    rgba(37, 99, 235, 0.35),
+    rgba(8, 145, 178, 0.12)
+  );
+
+  border: 1px solid rgba(56, 189, 248, 0.7);
+  border-radius: 14px;
+}
+
+.hero-card-category > span {
+  display: block;
+  min-width: 0;
+
+  color: #a5d9f5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-card-free {
+  flex-shrink: 0;
+
+  padding: 8px 19px;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a, #059669);
+
+  border: 1px solid #22c55e;
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* CONTENT SECTION */
+.hero-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 0;
+  margin: 12px 0;
+}
+
+/* Hide extra middle label */
+.hero-card-brand {
+  display: none !important;
+}
+
+.hero-card-content h2 {
+  display: block;
+
+  margin: 0 0 8px !important;
+
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+
+  overflow-wrap: break-word;
+}
+
+.hero-card-content p {
+  margin: 0 !important;
+
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* FOOTER */
+.hero-card-footer {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+.hero-card-feature {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 9px;
+
+  min-width: 0;
+  padding: 11px 14px;
+
+  color: #e2e8f0;
+  background: rgba(30, 64, 95, 0.38);
+
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 14px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-card-feature svg {
+  flex-shrink: 0;
+  color: #38bdf8;
+}
+
+.hero-card-dot {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.hero-card-brand-bottom {
+  display: block;
+  flex-shrink: 0;
+
+  color: #34d399 !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* REMOVE ALL DOTS */
+.hero-tool-carousel .hero-dots,
+.hero-tool-carousel .carousel-dots,
+.hero-tool-carousel .hero-indicators,
+.hero-tool-dots,
+.hero-carousel-dots,
+.hero-slider-dots,
+.carousel-dots {
+  display: none !important;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+  .hero-tool-carousel {
+    width: 100% !important;
+    padding: 15px 5px !important;
+  }
+
+  .hero-tool-card {
+    max-width: 100% !important;
+    height: 250px !important;
+    min-height: 250px !important;
+    padding: 19px !important;
+  }
+
+  .hero-card-content h2 {
+    font-size: 24px;
+  }
+
+  .hero-card-feature {
+    gap: 7px;
+    padding: 9px;
+    font-size: 11px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .hero-tool-carousel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+
+    margin: 20px auto 0 !important;
+    padding: 15px 0 !important;
+
+    justify-content: center !important;
+  }
+
+  .hero-tool-card {
+    width: 100% !important;
+    max-width: 550px !important;
+
+    height: 250px !important;
+    min-height: 250px !important;
+
+    padding: 19px !important;
+  }
+
+  .hero-card-icon {
+    width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+  }
+
+  .hero-card-category > span {
+    font-size: 10px;
+  }
+
+  .hero-card-content h2 {
+    font-size: 23px;
+  }
+
+  .hero-card-content p {
+    font-size: 13px;
+  }
+
+  .hero-card-feature {
+    gap: 7px;
+    padding: 9px;
+    font-size: 10px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .hero-tool-card {
+    height: 240px !important;
+    min-height: 240px !important;
+    padding: 16px !important;
+  }
+
+  .hero-card-content h2 {
+    font-size: 20px;
+  }
+
+  .hero-card-feature {
+    gap: 5px;
+    font-size: 9px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .hero-tool-card {
+    animation: none !important;
+  }
+}
+
+/* Final Card Size Adjustment */
+.hero-tool-carousel {
+  justify-content: flex-end !important;
+  padding-right: 10px !important;
+}
+
+.hero-tool-card {
+  width: 100% !important;
+  max-width: 540px !important;
+
+  height: 300px !important;
+  min-height: 300px !important;
+
+  padding: 24px 25px !important;
+}
+
+/* Better content spacing */
+.hero-card-content {
+  margin: 16px 0 !important;
+}
+
+.hero-card-content h2 {
+  font-size: 28px !important;
+  line-height: 1.25 !important;
+}
+
+.hero-card-content p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+/* FREE Badge - Blue Color */
+.hero-card-free {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  border: 1px solid #60a5fa !important;
+  color: #ffffff !important;
+}

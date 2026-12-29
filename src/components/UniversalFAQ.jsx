@@ -42,7 +42,7 @@ export default function UniversalFAQ({
             {headingParts.length > 1 ? (
               <>
                 {headingParts[0]}
-                <span className="faq-blue-text">Question</span>
+                <span className="faq-blue-text">Questions</span>
                 {headingParts.slice(1).join("Questions")}
               </>
             ) : (
