@@ -474,13 +474,13 @@ export function ContactPage() {
       <section className="about-section">
         <div className="about-wrap contact-layout">
           <div className="contact-info">
-            <div className="about-card">
+            {/* <div className="about-card">
               <span className="about-icon"><Mail size={24} /></span>
               <h3>Email us</h3>
               <p>
                 <a className="contact-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               </p>
-            </div>
+            </div> */}
             <div className="about-card">
               <span className="about-icon"><Clock size={24} /></span>
               <h3>Response time</h3>

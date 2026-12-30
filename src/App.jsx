@@ -79,8 +79,8 @@ import JanamKundli from "./calculators/JanamKundli";
 import PersonalMuhuratFinder from "./calculators/PersonalMuhuratFinder";
 import StudyNotesTool from "./calculators/StudyNotesTool";
 import ScrollToTop from "./components/ScrollToTop";
-import InvitationVideoMaker from "./calculators/InvitationVideoMaker";
 import { tools } from "./data/tools";
+import VideoMakerTool from './calculators/VideoMakerTool';
 
 // Load all placeholder calculator pages
 const placeholderModules = import.meta.glob(
@@ -168,6 +168,15 @@ export default function App() {
         <Route path="/interest-calculator" element={<SimpleCompoundInterestCalculator />} />
         <Route path="/ppf-calculator" element={<PPFCalculator />} />
         <Route path="/rd-calculator" element={<RDCalculator />} />
+        <Route
+          path="/invitation-video-maker"
+          element={<VideoMakerTool />}
+        />
+
+        <Route
+          path="/video-maker"
+          element={<VideoMakerTool />}
+        />
 
 
         {/* New tools */}
@@ -198,7 +207,6 @@ export default function App() {
         <Route path="/personal-muhurat-finder" element={<PersonalMuhuratFinder />} />
         <Route path="/ai-study-notes" element={<StudyNotesTool />} />
         {/* <Route path="/new-year-wishes-maker" element={<NewYearWishesMaker />} /> */}
-        <Route path="/invitation-video-maker" element={<InvitationVideoMaker />} />
 
         {/* Other Calculator Pages */}
         {tools
