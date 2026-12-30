@@ -601,3 +601,40 @@
     white-space: nowrap;
   }
 }
+
+
+/* =====================================
+   STICKY SEARCH + CATEGORY FILTERS
+   ONLY MOBILE
+===================================== */
+
+@media (max-width: 550px) {
+  .tools-page .tools-sticky-filters {
+    position: sticky;
+    top: 68px;
+    z-index: 99;
+    width: 100%;
+    padding: 8px 0 4px;
+
+    background: linear-gradient(
+      120deg,
+      var(--tint-blue) 0%,
+      var(--card) 48%,
+      var(--tint-green) 100%
+    );
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .tools-page .tools-sticky-filters .tools-search {
+    margin-bottom: 12px;
+  }
+
+  .tools-page .tools-sticky-filters .tools-categories {
+    margin-bottom: 12px;
+  }
+}
+
+
+

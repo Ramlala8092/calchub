@@ -1,60 +1,147 @@
 
-// import React, { useMemo, useState } from "react";
+
+
+
+// import React, {
+//   useEffect,
+//   useMemo,
+//   useRef,
+//   useState,
+// } from "react";
+
 // import { Link, useSearchParams } from "react-router-dom";
 // import * as Icons from "lucide-react";
-// import { Search, ArrowLeft, ArrowUpRight, Calculator } from "lucide-react";
+// import { Search, Calculator } from "lucide-react";
 // import { tools } from "../data/tools";
 // import "../styles/ToolsPage.css";
+
 // import Header from "../components/Header";
 // import WhyChoose from "../components/WhyChoose";
 // import HowItWorks from "../components/HowItWorks";
-// import FaqSection from "../components/FaqSection";
 // import UniversalFAQ from "../components/UniversalFAQ";
 // import Footer from "../components/Footer";
-
-
-
 
 // const toolsFaqs = [
 //   {
 //     q: "How do I find the right calculator for my needs?",
-//     a: "Browse the available categories and select a calculator based on the type of calculation you want to perform."
+//     a: "Browse the available categories and select a calculator based on the type of calculation you want to perform.",
 //   },
 //   {
 //     q: "How do I use a calculator on CalcHub?",
-//     a: "Open your preferred calculator, enter the required values in the input fields, and click the Calculate button to get your result."
+//     a: "Open your preferred calculator, enter the required values in the input fields, and click the Calculate button to get your result.",
 //   },
 //   {
 //     q: "Can I change the input values and calculate again?",
-//     a: "Yes. You can update the input values anytime and calculate again to get updated results."
+//     a: "Yes. You can update the input values anytime and calculate again to get updated results.",
 //   },
 //   {
 //     q: "Why do I get different results when I change the input values?",
-//     a: "Each calculator uses specific formulas. Even a small change in the input values can affect the final calculation result."
+//     a: "Each calculator uses specific formulas. Even a small change in the input values can affect the final calculation result.",
 //   },
 //   {
 //     q: "What should I do if I cannot find a specific tool?",
-//     a: "You can suggest a new calculator or online tool through the Contact Us link in the footer. We welcome suggestions to improve CalcHub."
+//     a: "You can suggest a new calculator or online tool through the Contact Us link in the footer. We welcome suggestions to improve CalcHub.",
 //   },
 //   {
 //     q: "Are all the tools on this page free to use?",
-//     a: "Yes. Every calculator and tool listed here is completely free, works without an account and has no usage limits."
-//   }
+//     a: "Yes. Every calculator and tool listed here is completely free, works without an account and has no usage limits.",
+//   },
 // ];
-
-
 
 // export default function ToolsPage() {
 //   const [params] = useSearchParams();
+
 //   const initialCategory = params.get("category") || "All";
 
 //   const [category, setCategory] = useState(initialCategory);
 //   const [search, setSearch] = useState(params.get("search") || "");
 
+//   // Category auto-scroll refs
+//   const categoriesRef = useRef(null);
+//   const pauseAutoScroll = useRef(false);
+//   const resumeTimeout = useRef(null);
+
 //   const categories = [
 //     "All",
-//     ...new Set(tools.map((t) => t.category)),
+//     ...new Set(tools.map((tool) => tool.category)),
 //   ];
+
+
+//   // Automatically scroll category row on mobile
+
+// useEffect(() => {
+//   const container = categoriesRef.current;
+//   if (!container) return;
+
+//   let animationId;
+//   let lastTime = 0;
+//   let scrollPosition = container.scrollLeft;
+
+//   const speed = 35; // pixels per second
+
+//   const animate = (time) => {
+//     if (!lastTime) lastTime = time;
+
+//     const delta = Math.min((time - lastTime) / 1000, 0.05);
+//     lastTime = time;
+
+//     const isMobile = window.innerWidth <= 550;
+//     const maxScroll =
+//       container.scrollWidth - container.clientWidth;
+
+//     if (isMobile && maxScroll > 2 && !pauseAutoScroll.current) {
+//       scrollPosition += speed * delta;
+
+//       if (scrollPosition >= maxScroll) {
+//         scrollPosition = 0;
+//       }
+
+//       container.scrollLeft = scrollPosition;
+//     } else {
+//       scrollPosition = container.scrollLeft;
+//     }
+
+//     animationId = requestAnimationFrame(animate);
+//   };
+
+//   animationId = requestAnimationFrame(animate);
+
+//   return () => {
+//     cancelAnimationFrame(animationId);
+
+//     if (resumeTimeout.current) {
+//       clearTimeout(resumeTimeout.current);
+//     }
+//   };
+// }, []);
+
+
+
+//   // Pause scrolling while user interacts
+//   const pauseCategoryScroll = () => {
+//     pauseAutoScroll.current = true;
+
+//     if (resumeTimeout.current) {
+//       clearTimeout(resumeTimeout.current);
+//     }
+//   };
+
+//   // Resume automatic scrolling after interaction
+//   const resumeCategoryScroll = () => {
+//     if (resumeTimeout.current) {
+//       clearTimeout(resumeTimeout.current);
+//     }
+
+//     resumeTimeout.current = setTimeout(() => {
+//       pauseAutoScroll.current = false;
+//     }, 1800);
+//   };
+
+//   const handleCategoryClick = (item) => {
+//     setCategory(item);
+//     pauseCategoryScroll();
+//     resumeCategoryScroll();
+//   };
 
 //   const filteredTools = useMemo(() => {
 //     return tools.filter((tool) => {
@@ -72,20 +159,21 @@
 
 //   return (
 //     <div className="tools-page">
-
 //       <Header />
 
 //       <main className="tools-main">
-
 //         <div className="tools-title">
 //           <h1>Explore All Tools</h1>
+
 //           <p>
 //             Find the right tool for your everyday needs.
 //           </p>
 //         </div>
 
+//         {/* Search Bar */}
 //         <div className="tools-search">
 //           <Search size={21} />
+
 //           <input
 //             type="search"
 //             placeholder="Search calculators and tools..."
@@ -94,18 +182,31 @@
 //           />
 //         </div>
 
-//         <div className="tools-categories">
+//         {/* Category Filters */}
+//         <div
+//           className="tools-categories"
+//           ref={categoriesRef}
+//           onMouseEnter={pauseCategoryScroll}
+//           onMouseLeave={resumeCategoryScroll}
+//           onTouchStart={pauseCategoryScroll}
+//           onTouchEnd={resumeCategoryScroll}
+//           onWheel={pauseCategoryScroll}
+//         >
 //           {categories.map((item) => (
 //             <button
 //               key={item}
-//               onClick={() => setCategory(item)}
-//               className={category === item ? "selected-category" : ""}
+//               type="button"
+//               onClick={() => handleCategoryClick(item)}
+//               className={
+//                 category === item ? "selected-category" : ""
+//               }
 //             >
 //               {item}
 //             </button>
 //           ))}
 //         </div>
 
+//         {/* Tools Grid */}
 //         <div className="tools-grid">
 //           {filteredTools.map((tool) => {
 //             const Icon = Icons[tool.icon] || Calculator;
@@ -120,7 +221,6 @@
 //                   <span className="tool-card-icon">
 //                     <Icon size={23} />
 //                   </span>
-//                   {/* <ArrowUpRight size={19} /> */}
 //                 </div>
 
 //                 <span className="tool-category-label">
@@ -128,6 +228,7 @@
 //                 </span>
 
 //                 <h3>{tool.name}</h3>
+
 //                 <p>{tool.description}</p>
 
 //                 <span className="tool-open">
@@ -143,15 +244,18 @@
 //             No tools found. Try another search.
 //           </div>
 //         )}
-
 //       </main>
+
 //       <WhyChoose />
+
 //       <HowItWorks />
+
 //       <UniversalFAQ
 //         title="Frequently Asked Questions"
 //         description="Quick answer to the things people ask most about CalcHub"
 //         faqs={toolsFaqs}
 //       />
+
 //       <Footer />
 //     </div>
 //   );
@@ -195,7 +299,7 @@ const toolsFaqs = [
   },
   {
     q: "Why do I get different results when I change the input values?",
-    a: "Each calculator uses specific formulas. Even a small change in the input values can affect the final calculation result.",
+    a: "Each calculator uses specific formulas. Even a small change in input values can affect the final calculation result.",
   },
   {
     q: "What should I do if I cannot find a specific tool?",
@@ -215,7 +319,6 @@ export default function ToolsPage() {
   const [category, setCategory] = useState(initialCategory);
   const [search, setSearch] = useState(params.get("search") || "");
 
-  // Category auto-scroll refs
   const categoriesRef = useRef(null);
   const pauseAutoScroll = useRef(false);
   const resumeTimeout = useRef(null);
@@ -225,58 +328,53 @@ export default function ToolsPage() {
     ...new Set(tools.map((tool) => tool.category)),
   ];
 
+  // Mobile category auto-scroll
+  useEffect(() => {
+    const container = categoriesRef.current;
+    if (!container) return;
 
-  // Automatically scroll category row on mobile
+    let animationId;
+    let lastTime = 0;
+    let scrollPosition = container.scrollLeft;
 
-useEffect(() => {
-  const container = categoriesRef.current;
-  if (!container) return;
+    const speed = 35;
 
-  let animationId;
-  let lastTime = 0;
-  let scrollPosition = container.scrollLeft;
+    const animate = (time) => {
+      if (!lastTime) lastTime = time;
 
-  const speed = 35; // pixels per second
+      const delta = Math.min((time - lastTime) / 1000, 0.05);
+      lastTime = time;
 
-  const animate = (time) => {
-    if (!lastTime) lastTime = time;
+      const isMobile = window.innerWidth <= 550;
+      const maxScroll =
+        container.scrollWidth - container.clientWidth;
 
-    const delta = Math.min((time - lastTime) / 1000, 0.05);
-    lastTime = time;
+      if (isMobile && maxScroll > 2 && !pauseAutoScroll.current) {
+        scrollPosition += speed * delta;
 
-    const isMobile = window.innerWidth <= 550;
-    const maxScroll =
-      container.scrollWidth - container.clientWidth;
+        if (scrollPosition >= maxScroll) {
+          scrollPosition = 0;
+        }
 
-    if (isMobile && maxScroll > 2 && !pauseAutoScroll.current) {
-      scrollPosition += speed * delta;
-
-      if (scrollPosition >= maxScroll) {
-        scrollPosition = 0;
+        container.scrollLeft = scrollPosition;
+      } else {
+        scrollPosition = container.scrollLeft;
       }
 
-      container.scrollLeft = scrollPosition;
-    } else {
-      scrollPosition = container.scrollLeft;
-    }
+      animationId = requestAnimationFrame(animate);
+    };
 
     animationId = requestAnimationFrame(animate);
-  };
 
-  animationId = requestAnimationFrame(animate);
+    return () => {
+      cancelAnimationFrame(animationId);
 
-  return () => {
-    cancelAnimationFrame(animationId);
+      if (resumeTimeout.current) {
+        clearTimeout(resumeTimeout.current);
+      }
+    };
+  }, []);
 
-    if (resumeTimeout.current) {
-      clearTimeout(resumeTimeout.current);
-    }
-  };
-}, []);
-
-
-
-  // Pause scrolling while user interacts
   const pauseCategoryScroll = () => {
     pauseAutoScroll.current = true;
 
@@ -285,7 +383,6 @@ useEffect(() => {
     }
   };
 
-  // Resume automatic scrolling after interaction
   const resumeCategoryScroll = () => {
     if (resumeTimeout.current) {
       clearTimeout(resumeTimeout.current);
@@ -321,48 +418,53 @@ useEffect(() => {
       <Header />
 
       <main className="tools-main">
+
         <div className="tools-title">
           <h1>Explore All Tools</h1>
-
           <p>
             Find the right tool for your everyday needs.
           </p>
         </div>
 
-        {/* Search Bar */}
-        <div className="tools-search">
-          <Search size={21} />
+        {/* Sticky Search + Category Filters */}
+        <div className="tools-sticky-filters">
 
-          <input
-            type="search"
-            placeholder="Search calculators and tools..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+          {/* Search Bar */}
+          <div className="tools-search">
+            <Search size={21} />
 
-        {/* Category Filters */}
-        <div
-          className="tools-categories"
-          ref={categoriesRef}
-          onMouseEnter={pauseCategoryScroll}
-          onMouseLeave={resumeCategoryScroll}
-          onTouchStart={pauseCategoryScroll}
-          onTouchEnd={resumeCategoryScroll}
-          onWheel={pauseCategoryScroll}
-        >
-          {categories.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => handleCategoryClick(item)}
-              className={
-                category === item ? "selected-category" : ""
-              }
-            >
-              {item}
-            </button>
-          ))}
+            <input
+              type="search"
+              placeholder="Search calculators and tools..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          {/* Category Filters */}
+          <div
+            className="tools-categories"
+            ref={categoriesRef}
+            onMouseEnter={pauseCategoryScroll}
+            onMouseLeave={resumeCategoryScroll}
+            onTouchStart={pauseCategoryScroll}
+            onTouchEnd={resumeCategoryScroll}
+            onWheel={pauseCategoryScroll}
+          >
+            {categories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => handleCategoryClick(item)}
+                className={
+                  category === item ? "selected-category" : ""
+                }
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
         </div>
 
         {/* Tools Grid */}
@@ -403,6 +505,7 @@ useEffect(() => {
             No tools found. Try another search.
           </div>
         )}
+
       </main>
 
       <WhyChoose />
