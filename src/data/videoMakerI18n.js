@@ -1,0 +1,97 @@
+export const TEXT = {
+  en: {
+    badge: 'INVITATION & GREETING VIDEO MAKER',
+    title: 'Invitation Video Maker',
+    subtitle: 'Choose a design, add your details and download the video. No watermark, and your photos stay on your device.',
+    aboutHeading: 'About Invitation Videos',
+    about: [
+      { title: 'What you can make', body: 'Video invitations for weddings, receptions and engagements, plus New Year and Holi greetings. Pick a design, add names, date, venue and message, and preview it straight away.' },
+      { title: 'Photo, text and music', body: 'Add your own photo, change the font and text colour, and use a built-in tune or your own song. The video is created in your browser, so your photo and music stay on your device.' },
+    ],
+    faqs: [
+      { q: 'Is the invitation video maker free?', a: 'Yes. You can create and download videos for free, without a watermark.' },
+      { q: 'Are my photos uploaded anywhere?', a: 'No. Your photo and song are processed in your browser and stay on your device.' },
+      { q: 'Can I use my own song?', a: 'Yes. Upload an MP3, WAV or M4A file and choose the second it should start from.' },
+      { q: 'Which video format will I get?', a: 'MP4 if your browser supports it, otherwise WebM.' },
+      { q: 'Can I make a video without music?', a: 'Yes. Tick "Mute music" before you download.' },
+      { q: 'Why is the download not working?', a: 'Your browser may not support video recording. Try the latest version of Chrome, Edge or Safari.' },
+    ],
+    language: 'Language',
+    all: 'All',
+    duration: (s) => `${s} seconds, vertical`,
+    back: 'Back to Templates',
+    details: 'Your details',
+    photo: 'Photo (optional)',
+    removePhoto: 'Remove photo',
+    textStyle: 'Text style',
+    font: 'Font',
+    fontDefault: 'Template default',
+    serif: 'Classic serif',
+    royal: 'Royal',
+    script: 'Handwritten script',
+    modern: 'Modern',
+    textColour: 'Text colour',
+    templateColour: 'Use template colour',
+    music: 'Music',
+    tune: 'Built-in tune',
+    ownSong: 'Or upload your own song (MP3, WAV, M4A)',
+    startFrom: 'Start from (seconds)',
+    removeSong: 'Remove song',
+    mute: 'Mute music',
+  },
+  hi: {
+    badge: 'निमंत्रण और शुभकामना वीडियो मेकर',
+    title: 'निमंत्रण वीडियो मेकर',
+    subtitle: 'डिज़ाइन चुनें, अपनी जानकारी भरें और वीडियो डाउनलोड करें। कोई वॉटरमार्क नहीं, और आपकी फ़ोटो आपके डिवाइस पर ही रहती है।',
+    aboutHeading: 'निमंत्रण वीडियो के बारे में',
+    about: [
+      { title: 'आप क्या बना सकते हैं', body: 'शादी, रिसेप्शन और सगाई के वीडियो निमंत्रण, साथ ही नए साल और होली की शुभकामनाएँ। डिज़ाइन चुनें, नाम, तारीख, स्थान और संदेश भरें और तुरंत प्रीव्यू देखें।' },
+      { title: 'फ़ोटो, टेक्स्ट और संगीत', body: 'अपनी फ़ोटो जोड़ें, फ़ॉन्ट और टेक्स्ट का रंग बदलें, और दी गई धुन या अपना गाना लगाएँ। वीडियो आपके ब्राउज़र में बनता है, इसलिए आपकी फ़ोटो और संगीत आपके डिवाइस पर ही रहते हैं।' },
+    ],
+    faqs: [
+      { q: 'क्या यह वीडियो मेकर मुफ़्त है?', a: 'हाँ। आप बिना वॉटरमार्क के मुफ़्त में वीडियो बना और डाउनलोड कर सकते हैं।' },
+      { q: 'क्या मेरी फ़ोटो कहीं अपलोड होती है?', a: 'नहीं। आपकी फ़ोटो और गाना आपके ब्राउज़र में ही प्रोसेस होते हैं।' },
+      { q: 'क्या मैं अपना गाना लगा सकता हूँ?', a: 'हाँ। MP3, WAV या M4A फ़ाइल अपलोड करें और चुनें कि किस सेकंड से शुरू हो।' },
+      { q: 'वीडियो किस फ़ॉर्मेट में मिलेगा?', a: 'ब्राउज़र सपोर्ट करे तो MP4, नहीं तो WebM।' },
+      { q: 'क्या बिना संगीत के वीडियो बन सकता है?', a: 'हाँ। डाउनलोड करने से पहले "संगीत बंद करें" पर टिक करें।' },
+      { q: 'डाउनलोड काम क्यों नहीं कर रहा?', a: 'हो सकता है आपका ब्राउज़र वीडियो रिकॉर्डिंग सपोर्ट न करता हो। Chrome, Edge या Safari का नया वर्ज़न आज़माएँ।' },
+    ],
+    language: 'भाषा',
+    all: 'सभी',
+    duration: (s) => `${s} सेकंड, वर्टिकल`,
+    back: 'टेम्पलेट पर वापस जाएँ',
+    details: 'आपकी जानकारी',
+    photo: 'फ़ोटो (वैकल्पिक)',
+    removePhoto: 'फ़ोटो हटाएँ',
+    textStyle: 'टेक्स्ट स्टाइल',
+    font: 'फ़ॉन्ट',
+    fontDefault: 'टेम्पलेट वाला',
+    serif: 'क्लासिक सेरिफ़',
+    royal: 'शाही',
+    script: 'हस्तलिखित',
+    modern: 'मॉडर्न',
+    textColour: 'टेक्स्ट का रंग',
+    templateColour: 'टेम्पलेट का रंग रखें',
+    music: 'संगीत',
+    tune: 'दी गई धुन',
+    ownSong: 'या अपना गाना अपलोड करें (MP3, WAV, M4A)',
+    startFrom: 'कहाँ से शुरू हो (सेकंड)',
+    removeSong: 'गाना हटाएँ',
+    mute: 'संगीत बंद करें',
+  },
+};
+
+// English text -> Hindi
+const HI = {
+  'Sender name': 'भेजने वाले का नाम',
+  'Greeting message': 'शुभकामना संदेश',
+  'The Sharma Family': 'शर्मा परिवार',
+  'May the new year bring you joy, good health and success!':
+    'नया साल आपके लिए खुशियाँ, अच्छी सेहत और सफलता लेकर आए!',
+};
+
+export const pick = (obj, key, lang) =>
+  lang === 'hi' ? obj[`${key}Hi`] || HI[obj[key]] || obj[key] : obj[key];
+// Data file ke liye: Hindi me `labelHi`, `titleHi` jaisi key dhundta hai,
+// na mile to English wali value dikhata hai.
+// export const pick = (obj, key, lang) => (lang === 'hi' && obj[`${key}Hi`]) || obj[key];
